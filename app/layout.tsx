@@ -201,6 +201,8 @@ export default function RootLayout({
   return (
     <html lang="es">
       <head>
+        <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+        <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <Script defer src="https://cloud.umami.is/script.js" data-website-id="c596e9ae-36c2-41e5-8ead-bd3b39fd1d7d" strategy="afterInteractive" />
