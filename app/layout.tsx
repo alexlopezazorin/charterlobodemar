@@ -18,9 +18,6 @@ export const metadata: Metadata = {
     template: "%s | Lobo de Mar - Charter La Manga",
   },
   description: "Alquila un velero con patrón en La Manga del Mar Menor. Excursiones privadas para grupos de hasta 6 personas desde el Puerto Tomás Maestre. Snorkel, puesta de sol, fondeo. ¡Reserva ya!",
-  icons: {
-    icon: "/logo.png",
-  },
   keywords: [
     "charter velero La Manga",
     "alquiler barco con patrón",
@@ -200,6 +197,7 @@ export default function RootLayout({
   return (
     <html lang="es">
       <head>
+        <link rel="icon" href="/logo.png" type="image/png" sizes="any" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <Script defer src="https://cloud.umami.is/script.js" data-website-id="c596e9ae-36c2-41e5-8ead-bd3b39fd1d7d" strategy="afterInteractive" />
