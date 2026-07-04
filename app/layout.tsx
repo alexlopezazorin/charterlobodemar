@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   },
   description: "Alquila un velero con patrón en La Manga del Mar Menor. Excursiones privadas para grupos de hasta 6 personas desde el Puerto Tomás Maestre. Snorkel, puesta de sol, fondeo. ¡Reserva ya!",
   icons: {
-    icon: "/icon.png",
+    icon: "/icon.png?v=2",
   },
   keywords: [
     "charter velero La Manga",
