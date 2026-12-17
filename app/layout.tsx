@@ -211,7 +211,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdBreadcrumb) }}
         />
         <Header />
-        <main className="md:pt-28">
+        <main className="pt-[88px] md:pt-28">
           {children}
         </main>
         <Footer />

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import LaMangaCarousel from "./la-manga-carousel";
 import { locations } from "./la-manga-data";
+import { whatsappUrl } from "@/lib/contact";
 
 export default function LaMangaPage() {
     return (
@@ -86,7 +87,7 @@ export default function LaMangaPage() {
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                     <a
-                        href="https://wa.me/637715281?text=Hola,%20quiero%20reservar%20una%20excursi%C3%B3n%20en%20barco%20para%20el%20siguiente%20fin%20de%20semana.%20%C2%BFTienes%20disponibilidad?"
+                        href={whatsappUrl()}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center justify-center gap-2 bg-acento text-white font-semibold px-8 py-3 rounded-full hover:bg-amber-500 transition-colors duration-300"

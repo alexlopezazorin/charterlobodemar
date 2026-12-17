@@ -2,6 +2,7 @@ import FacebookIcon from '@/public/facebook-logo.svg'
 import InstagramIcon from '@/public/instagram-logo.svg'
 import MailIcon from '@/public/mail-icon.svg'
 import WhatsappIcon from '@/public/whatsapp-logo.svg'
+import { PHONE_DISPLAY, PHONE_TEL, whatsappUrl } from "@/lib/contact";
 
 export default function Footer() {
     return (
@@ -11,7 +12,8 @@ export default function Footer() {
 
                 <div className="flex flex-col gap-2 font-medium text-white text-sm items-center md:items-start">
                     <h2 className="text-[22px] text-center md:text-left">CONTACTO</h2>
-                    <a href="https://wa.me/637715281?text=Hola,%20quiero%20reservar%20una%20excursi%C3%B3n%20en%20barco%20para%20el%20siguiente%20fin%20de%20semana.%20%C2%BFTienes%20disponibilidad?" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 w-fit hover:-translate-y-0.5 transition-transform"><WhatsappIcon className="h-6 w-6 shrink-0"/><p>+34 637 715 281</p></a>
+                    <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 w-fit hover:-translate-y-0.5 transition-transform"><WhatsappIcon className="h-6 w-6 shrink-0"/><p>WhatsApp {PHONE_DISPLAY}</p></a>
+                    <a href={PHONE_TEL} className="flex items-center gap-2 w-fit hover:-translate-y-0.5 transition-transform"><span aria-hidden="true">☎</span><p>Llamar {PHONE_DISPLAY}</p></a>
                     <a href="mailto:lobodemarcharter@gmail.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 w-fit hover:-translate-y-0.5 transition-transform"><MailIcon className="h-6 w-6 shrink-0" /><p>lobodemarcharter@gmail.com</p></a>
                     <a href="https://www.facebook.com/profile.php?id=61571894465835" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 w-fit hover:-translate-y-0.5 transition-transform"><FacebookIcon className="h-6 w-6 shrink-0"/><p>Charter Lobo de Mar</p></a>
                     <a href="https://www.instagram.com/charterlobodemar/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 w-fit hover:-translate-y-0.5 transition-transform"><InstagramIcon className="h-7 w-7 shrink-0"/><p>charterlobodemar</p></a>
@@ -28,6 +30,9 @@ export default function Footer() {
                     <h2 className="text-[22px] text-center md:text-left">HAZ TU RESERVA</h2>
                     <a href="/contacto" className="w-fit hover:-translate-y-0.5 transition-transform">Reserva Tu Experiencia</a>
                     <a href="/preguntas-frecuentes" className="w-fit hover:-translate-y-0.5 transition-transform">Preguntas Frecuentes</a>
+                    <a href="/precios-charter" className="w-fit hover:-translate-y-0.5 transition-transform">Precios detallados</a>
+                    <a href="/snorkel-velero-lamanga" className="w-fit hover:-translate-y-0.5 transition-transform">Snorkel en velero</a>
+                    <a href="/la-manga" className="w-fit hover:-translate-y-0.5 transition-transform">Destinos en La Manga</a>
 
                     <div className="hidden md:block h-10"></div>
                 </div>
@@ -35,13 +40,13 @@ export default function Footer() {
                 <div className="flex flex-col gap-2 font-medium text-white text-sm items-center md:items-start">
                     <h2 className="hidden md:block text-[22px] md:text-left">UBICACIÓN</h2>
                     <iframe
-                        src="https://www.google.com/maps?q=Puerto+Tomas+Maestre+La+Manga+Murcia&output=embed"
+                        src="https://www.google.com/maps?q=Puerto+Tom%C3%A1s+Maestre+La+Manga+Murcia&output=embed"
                         className="w-full h-52 rounded"
                         loading="lazy"
                         allowFullScreen
                         referrerPolicy="no-referrer-when-downgrade"
                     />
-                    <p className="text-white text-sm text-center">© 2025 Lobo de Mar</p>
+                    <p className="text-white text-sm text-center">© {new Date().getFullYear()} Lobo de Mar</p>
                 </div>
 
             </div>

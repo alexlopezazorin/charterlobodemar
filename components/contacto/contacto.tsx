@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { PHONE_DISPLAY, PHONE_TEL, whatsappUrl } from "@/lib/contact";
 
 export default function Contacto() {
     const [enviado, setEnviado] = useState(false);
@@ -22,6 +23,10 @@ export default function Contacto() {
                 body: JSON.stringify({
                     nombre: data.get("nombre"),
                     email: data.get("email"),
+                    telefono: data.get("telefono"),
+                    fecha: data.get("fecha"),
+                    tipoSalida: data.get("tipoSalida"),
+                    personas: data.get("personas"),
                     mensaje: data.get("mensaje"),
                 }),
             });
@@ -47,13 +52,15 @@ export default function Contacto() {
                     <p className="text-gris-claro text-base leading-relaxed">
                         Rellena el formulario o contacta por WhatsApp al{" "}
                         <a
-                            href="https://wa.me/637715281?text=Hola,%20quiero%20reservar%20una%20excursi%C3%B3n%20en%20barco%20para%20el%20siguiente%20fin%20de%20semana.%20%C2%BFTienes%20disponibilidad?"
+                            href={whatsappUrl()}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="font-semibold text-[#4381d1] hover:underline"
                         >
-                            +34 637 715 281
+                            WhatsApp {PHONE_DISPLAY}
                         </a>{" "}
+                        o llámanos al{" "}
+                        <a href={PHONE_TEL} className="font-semibold text-[#4381d1] hover:underline">{PHONE_DISPLAY}</a>{" "}
                         para consultar disponibilidad e indicaciones para la reserva.
                     </p>
                 </div>
@@ -63,33 +70,59 @@ export default function Contacto() {
                     <form onSubmit={handleSubmit} className="flex flex-col gap-6">
 
                         <div className="flex flex-col gap-1.5">
-                            <label className="text-sm font-semibold text-gray-700"> Nombre* </label>
+                            <label htmlFor="nombre" className="text-sm font-semibold text-gray-700"> Nombre* </label>
                             <input
-                                name="nombre"
+                                id="nombre" name="nombre"
                                 type="text"
-                                placeholder="Tu nombre completo"
+                                placeholder="Tu nombre completo" autoComplete="name" maxLength={100}
                                 required
                                 className="border border-gray-200 rounded-xl px-4 py-3 text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#4381d1] focus:border-transparent transition bg-gray-50"
                             />
                         </div>
 
                         <div className="flex flex-col gap-1.5">
-                            <label className="text-sm font-semibold text-gray-700"> Correo electrónico* </label>
+                            <label htmlFor="email" className="text-sm font-semibold text-gray-700"> Correo electrónico* </label>
                             <input
-                                name="email"
+                                id="email" name="email"
                                 type="email"
-                                placeholder="tucorreo@gmail.com"
+                                placeholder="tucorreo@gmail.com" autoComplete="email" maxLength={254}
                                 required
                                 className="border border-gray-200 rounded-xl px-4 py-3 text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#4381d1] focus:border-transparent transition bg-gray-50"
                             />
                         </div>
 
+
+                        <div className="grid gap-6 sm:grid-cols-2">
+                            <div className="flex flex-col gap-1.5">
+                                <label htmlFor="telefono" className="text-sm font-semibold text-gray-700">Teléfono*</label>
+                                <input id="telefono" name="telefono" type="tel" placeholder="+34 600 000 000" autoComplete="tel" required maxLength={30} className="border border-gray-200 rounded-xl px-4 py-3 text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#4381d1] focus:border-transparent transition bg-gray-50" />
+                            </div>
+                            <div className="flex flex-col gap-1.5">
+                                <label htmlFor="fecha" className="text-sm font-semibold text-gray-700">Fecha deseada*</label>
+                                <input id="fecha" name="fecha" type="date" required className="border border-gray-200 rounded-xl px-4 py-3 text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#4381d1] focus:border-transparent transition bg-gray-50" />
+                            </div>
+                            <div className="flex flex-col gap-1.5">
+                                <label htmlFor="tipoSalida" className="text-sm font-semibold text-gray-700">Tipo de salida*</label>
+                                <select id="tipoSalida" name="tipoSalida" required defaultValue="" className="border border-gray-200 rounded-xl px-4 py-3 text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#4381d1] focus:border-transparent transition bg-gray-50">
+                                    <option value="" disabled>Selecciona una salida</option>
+                                    <option value="Puesta de sol (2 horas)">Puesta de sol (2 horas)</option>
+                                    <option value="Charter de 4 horas">Charter de 4 horas</option>
+                                    <option value="Charter de 6 horas">Charter de 6 horas</option>
+                                    <option value="Charter de 8 horas">Charter de 8 horas</option>
+                                    <option value="Salida a medida">Salida a medida</option>
+                                </select>
+                            </div>
+                            <div className="flex flex-col gap-1.5">
+                                <label htmlFor="personas" className="text-sm font-semibold text-gray-700">Número de personas*</label>
+                                <input id="personas" name="personas" type="number" min={1} max={6} inputMode="numeric" placeholder="Máximo 6" required className="border border-gray-200 rounded-xl px-4 py-3 text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#4381d1] focus:border-transparent transition bg-gray-50" />
+                            </div>
+                        </div>
+
                         <div className="flex flex-col gap-1.5">
-                            <label className="text-sm font-semibold text-gray-700"> Mensaje o consulta* </label>
+                            <label htmlFor="mensaje" className="text-sm font-semibold text-gray-700"> Mensaje o consulta </label>
                             <textarea
-                                name="mensaje"
-                                placeholder="Escribe tu consulta aquí"
-                                required
+                                id="mensaje" name="mensaje"
+                                placeholder="Cuéntanos cualquier detalle adicional" maxLength={2000}
                                 rows={5}
                                 className="border border-gray-200 rounded-xl px-4 py-3 text-gray-800 placeholder-gray-400 resize-none focus:outline-none focus:ring-2 focus:ring-[#4381d1] focus:border-transparent transition bg-gray-50"
                             />
@@ -118,13 +151,13 @@ export default function Contacto() {
                         </button>
 
                         {enviado && (
-                            <div className="flex items-center gap-2 text-green-700 bg-green-50 border border-green-200 rounded-xl px-4 py-3 text-sm font-medium">
+                            <div role="status" className="flex items-center gap-2 text-green-700 bg-green-50 border border-green-200 rounded-xl px-4 py-3 text-sm font-medium">
                                 <span className="text-lg">✓</span> ¡Mensaje enviado! Nos pondremos en contacto contigo pronto.
                             </div>
                         )}
 
                         {error && (
-                            <div className="flex items-center gap-2 text-red-700 bg-red-50 border border-red-200 rounded-xl px-4 py-3 text-sm font-medium">
+                            <div role="alert" className="flex items-center gap-2 text-red-700 bg-red-50 border border-red-200 rounded-xl px-4 py-3 text-sm font-medium">
                                 <span className="text-lg">✕</span> Ha ocurrido un error. Por favor, inténtalo de nuevo o contacta por WhatsApp.
                             </div>
                         )}
@@ -134,10 +167,6 @@ export default function Contacto() {
 
             </div>
         </section>
-
-        <a href="https://wa.me/637715281?text=Hola,%20quiero%20reservar%20una%20excursi%C3%B3n%20en%20barco%20para%20el%20siguiente%20fin%20de%20semana.%20%C2%BFTienes%20disponibilidad?" target="_blank" rel="noopener noreferrer" className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full flex items-center justify-center bg-verde-whatsapp hover:scale-110 transition-transform duration-300">
-            <img src="/whatsapp-logo.svg" alt="WhatsApp" className="w-8 h-8 brightness-0 invert"/>
-        </a>
         </>
     );
 }

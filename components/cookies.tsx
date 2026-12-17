@@ -7,7 +7,7 @@ export default function CookieBanner() {
 
     useEffect(() => {
         const consent = localStorage.getItem("cookie-consent");
-        if (!consent) setVisible(true);
+        if (!consent) requestAnimationFrame(() => setVisible(true));
     }, []);
 
     function aceptar() {
@@ -23,7 +23,7 @@ export default function CookieBanner() {
     if (!visible) return null;
 
     return (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-2xl bg-azul-oscuro text-white rounded-2xl px-6 py-5 shadow-xl flex flex-col md:flex-row items-center gap-4">
+        <div role="region" aria-label="Aviso de cookies" className="fixed bottom-24 left-4 right-4 z-50 max-w-2xl md:bottom-6 md:left-1/2 md:right-auto md:-translate-x-1/2 md:w-[90%] bg-azul-oscuro text-white rounded-2xl px-6 py-5 shadow-xl flex flex-col md:flex-row items-center gap-4">
             <p className="text-sm text-center md:text-left flex-1">
                 Usamos cookies para mejorar tu experiencia de navegación.
                 Puedes aceptarlas o rechazarlas. Más información en nuestra{" "}

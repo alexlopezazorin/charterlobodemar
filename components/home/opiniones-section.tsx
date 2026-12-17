@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState, useEffect, useCallback } from 'react';
+import { whatsappUrl } from '@/lib/contact';
 
 const reviews = [
     {
@@ -412,15 +413,23 @@ export default function OpinionesSection() {
                 </div>
             )}
 
-            <div className="text-center mt-10">
+            <div className="flex flex-col sm:flex-row justify-center gap-4 mt-10">
+                <a
+                    href={whatsappUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex justify-center items-center gap-2 bg-acento text-white font-bold px-6 py-3 rounded-full hover:bg-acento/90 transition-colors duration-300"
+                >
+                    Reserva tu fecha
+                    <span aria-hidden="true">→</span>
+                </a>
                 <a
                     href="https://g.page/r/CfQ1uKsviPF5EBM/review"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-azul text-white font-semibold px-6 py-3 rounded-full hover:bg-azul-oscuro transition-colors duration-300"
+                    className="inline-flex justify-center items-center gap-2 border-2 border-azul text-azul font-semibold px-6 py-3 rounded-full hover:bg-azul hover:text-white transition-colors duration-300"
                 >
                     Déjanos tu reseña en Google
-                    <span>→</span>
                 </a>
             </div>
         </section>

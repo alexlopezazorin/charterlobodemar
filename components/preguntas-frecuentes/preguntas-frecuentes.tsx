@@ -17,7 +17,7 @@ export default function PreguntasFrecuentes() {
                         </div>
                         <div className="w-[85%]">
                             <h2 className="text-base font-semibold text-azul-oscuro mb-2">¿QUÉ INCLUYE EL ALQUILER DEL BARCO?</h2>
-                            <p className="text-sm text-gris-claro leading-relaxed">El alquiler incluye la embarcación equipada con todo el material de seguridad obligatorio además de sus seguros correspondientes, patrón con más de 7 años de experiencia y combustible (hasta 2h de navegación). Además el velero dispone de solárium premium en proa, nevera Igloo en la cubierta para tus bebidas, zonas de sombreado y colchonetas en cockpit, tabla de Paddle Surf, plataforma de baño en popa, ducha agua dulce, gafas de esnórquel y altavoz bluetooth para conectar tu tlf y escuchar tu música.</p>
+                            <p className="text-sm text-gris-claro leading-relaxed">El alquiler incluye la embarcación equipada con todo el material de seguridad obligatorio además de sus seguros correspondientes, patrón con más de 7 años de experiencia y combustible (hasta 2h de navegación). Además el velero dispone de solárium premium en proa, nevera Igloo en la cubierta para tus bebidas, zonas de sombreado y colchonetas en cockpit, tabla de Paddle Surf, plataforma de baño en popa, ducha agua dulce, gafas de esnórquel y altavoz bluetooth para conectar tu teléfono y escuchar tu música.</p>
                         </div>
                     </div>
 
@@ -27,7 +27,7 @@ export default function PreguntasFrecuentes() {
                         </div>
                         <div className="w-[85%]">
                             <h2 className="text-base font-semibold text-azul-oscuro mb-2">¿DESDE DÓNDE ZARPAMOS?</h2>
-                            <p className="text-sm text-gris-claro leading-relaxed">Las salidas son desde el Puerto de Tomas Maestre, una vez hecha la reserva se enviará la ubicación exacta. Disponemos de zona gratuita de aparcamiento. Es recomendable estar 45min antes de la salida para preparar todas las cosas y recibir un pequeño breefing de seguridad y ruta a seguir.</p>
+                            <p className="text-sm text-gris-claro leading-relaxed">Las salidas son desde el Puerto Tomás Maestre, una vez hecha la reserva se enviará la ubicación exacta. Disponemos de zona gratuita de aparcamiento. Es recomendable estar 45 min antes de la salida para preparar todas las cosas y recibir un pequeño briefing de seguridad y ruta a seguir.</p>
                         </div>
                     </div>
 
@@ -67,7 +67,7 @@ export default function PreguntasFrecuentes() {
                         </div>
                         <div className="w-[85%]">
                             <h2 className="text-base font-semibold text-azul-oscuro mb-2">¿HAY ALGUNA RUTA RECOMENDADA?</h2>
-                            <p className="text-sm text-gris-claro leading-relaxed">Sí, según las condiciones del tiempo y del mar, pondremos rumbo a los mejores fondeos de la zona. El patrón lo consensuara con los clientes, en el breefing antes de zarpar, sugiriendo las mejores rutas para ese día y según la idea que lleve el cliente.</p>
+                            <p className="text-sm text-gris-claro leading-relaxed">Sí, según las condiciones del tiempo y del mar, pondremos rumbo a los mejores fondeos de la zona. El patrón lo consensuará con los clientes, en el briefing antes de zarpar, sugiriendo las mejores rutas para ese día y según la idea que lleve el cliente.</p>
                         </div>
                     </div>
 
@@ -84,10 +84,6 @@ export default function PreguntasFrecuentes() {
                 </div>
             </div>
         </section>
-
-        <a href="https://wa.me/637715281?text=Hola,%20quiero%20reservar%20una%20excursi%C3%B3n%20en%20barco%20para%20el%20siguiente%20fin%20de%20semana.%20%C2%BFTienes%20disponibilidad?" target="_blank" rel="noopener noreferrer" className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full flex items-center justify-center bg-verde-whatsapp hover:scale-110 transition-transform duration-300">
-            <img src="/whatsapp-logo.svg" alt="WhatsApp" className="w-8 h-8 brightness-0 invert"/>
-        </a>
         </>
     );
 }
