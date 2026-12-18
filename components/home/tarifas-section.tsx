@@ -71,7 +71,7 @@ export default function TarifasSection() {
             <div className="max-w-5xl mx-auto">
                 <div className="text-center mb-12">
                     <h2 className="text-azul-oscuro text-4xl font-bold mb-3">Tarifas</h2>
-                    <p className="text-gris-claro">Precios por <strong>barco completo</strong> para grupos de hasta 6 personas, con patrón incluido e IVA incluido.</p>
+                    <p className="text-gris-claro">El precio incluye <strong>alquiler de la embarcación + patrón + combustible (hasta 2h de navegación) + limpieza final</strong>, para grupos de hasta 6 personas e IVA incluido.</p>
                     <p className="text-gris-claro"><span className="font-bold">¿Quieres una Salida a Medida? Pregúntanos</span> sin ningún tipo de compromiso y lo planificamos juntos.</p>
                 </div>
 
@@ -91,7 +91,7 @@ export default function TarifasSection() {
                                             <span className="text-azul-oscuro font-semibold">{opcion.nombre}</span>
                                             <span className="text-right">
                                                 <span className="block text-acento font-bold text-lg">{opcion.precio} €</span>
-                                                <span className="block text-gris-claro text-xs">por barco completo</span>
+                                                <span className="block text-gris-claro text-xs">precio total</span>
                                             </span>
                                         </div>
                                         <p className="text-gris-claro text-sm">{opcion.horario}</p>
@@ -113,10 +113,12 @@ export default function TarifasSection() {
                                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1">
                                     <li>✓ Patrón profesional</li>
                                     <li>✓ Seguro de pasajeros</li>
-                                    <li>✓ Paddle surf</li>
+                                    <li>✓ Paddle surf y colchoneta</li>
                                     <li>✓ Material de snorkel</li>
+                                    <li>✓ Material de seguridad</li>
+                                    <li>✓ Limpieza final</li>
                                 </ul>
-                                <p className="mt-2 text-xs">Combustible según las condiciones de cada salida.</p>
+                                <p className="mt-2 text-xs">Combustible hasta 2h de navegación.</p>
                             </div>
                         </div>
                     ))}
