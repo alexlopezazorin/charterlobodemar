@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState, useEffect, useCallback } from "react";
+import { useRef, useState, useEffect } from "react";
 
 const images = [
     { src: "/home/instagram/1.png", alt: "Foto de Instagram 1" },
@@ -27,140 +27,7 @@ const images = [
 const ROTATIONS = [-2.5, 1.8, -1.2, 2.2, -1.8, 1.2, -2.0, 1.5, -2.3, 1.6, -1.0, 2.0, -1.5, 1.3, -2.1, 1.7, -1.1, 2.3, -1.7, 1.4];
 
 export default function InstagramSection() {
-    const containerRef = useRef<HTMLDivElement>(null);
     const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-
-    const isPaused = useRef(false);
-    const isModalOpen = useRef(false);
-    const isDragging = useRef(false);
-    const hasDragged = useRef(false);
-    const dragStartX = useRef(0);
-    const scrollStart = useRef(0);
-    const animFrameRef = useRef<number | null>(null);
-    const velocity = useRef(0);
-    const momentum = useRef(false);
-    const lastPointerX = useRef(0);
-    const lastPointerTime = useRef(0);
-
-    useEffect(() => {
-        isModalOpen.current = selectedIndex !== null;
-        isPaused.current = selectedIndex !== null;
-    }, [selectedIndex]);
-
-    useEffect(() => {
-        const container = containerRef.current;
-        if (!container) return;
-
-        const tick = () => {
-            const half = container.scrollWidth / 2;
-            if (momentum.current && Math.abs(velocity.current) > 0.05) {
-                container.scrollLeft += velocity.current * 16;
-                velocity.current *= 0.93;
-                if (container.scrollLeft >= half) container.scrollLeft -= half;
-                if (container.scrollLeft < 0) container.scrollLeft += half;
-            } else if (momentum.current) {
-                momentum.current = false;
-                velocity.current = 0;
-            } else if (!isPaused.current) {
-                container.scrollLeft += 1;
-                if (container.scrollLeft >= half) container.scrollLeft -= half;
-            }
-            animFrameRef.current = requestAnimationFrame(tick);
-        };
-
-        animFrameRef.current = requestAnimationFrame(tick);
-        return () => {
-            if (animFrameRef.current !== null) cancelAnimationFrame(animFrameRef.current);
-        };
-    }, []);
-
-    const onMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
-        isDragging.current = true;
-        hasDragged.current = false;
-        momentum.current = false;
-        velocity.current = 0;
-        isPaused.current = true;
-        dragStartX.current = e.clientX;
-        scrollStart.current = containerRef.current?.scrollLeft ?? 0;
-        lastPointerX.current = e.clientX;
-        lastPointerTime.current = performance.now();
-        e.preventDefault();
-    };
-
-    const onMouseMove = useCallback((e: MouseEvent) => {
-        if (!isDragging.current || !containerRef.current) return;
-        const dx = e.clientX - dragStartX.current;
-        if (Math.abs(dx) > 4) hasDragged.current = true;
-        const container = containerRef.current;
-        const half = container.scrollWidth / 2;
-        let newLeft = scrollStart.current - dx;
-        if (newLeft >= half) newLeft -= half;
-        if (newLeft < 0) newLeft += half;
-        container.scrollLeft = newLeft;
-        const now = performance.now();
-        const dt = now - lastPointerTime.current;
-        if (dt > 0 && dt < 100) {
-            velocity.current = Math.max(-15, Math.min(15, -(e.clientX - lastPointerX.current) / dt));
-        }
-        lastPointerX.current = e.clientX;
-        lastPointerTime.current = now;
-    }, []);
-
-    const onMouseUp = useCallback(() => {
-        if (!isDragging.current) return;
-        isDragging.current = false;
-        if (!isModalOpen.current && Math.abs(velocity.current) > 0.1) {
-            momentum.current = true;
-        }
-        isPaused.current = isModalOpen.current;
-    }, []);
-
-    useEffect(() => {
-        window.addEventListener("mousemove", onMouseMove);
-        window.addEventListener("mouseup", onMouseUp);
-        return () => {
-            window.removeEventListener("mousemove", onMouseMove);
-            window.removeEventListener("mouseup", onMouseUp);
-        };
-    }, [onMouseMove, onMouseUp]);
-
-    const onTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-        hasDragged.current = false;
-        momentum.current = false;
-        velocity.current = 0;
-        isPaused.current = true;
-        dragStartX.current = e.touches[0].clientX;
-        scrollStart.current = containerRef.current?.scrollLeft ?? 0;
-        lastPointerX.current = e.touches[0].clientX;
-        lastPointerTime.current = performance.now();
-    };
-
-    const onTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
-        if (!containerRef.current) return;
-        const touch = e.touches[0];
-        const dx = touch.clientX - dragStartX.current;
-        if (Math.abs(dx) > 4) hasDragged.current = true;
-        const container = containerRef.current;
-        const half = container.scrollWidth / 2;
-        let newLeft = scrollStart.current - dx;
-        if (newLeft >= half) newLeft -= half;
-        if (newLeft < 0) newLeft += half;
-        container.scrollLeft = newLeft;
-        const now = performance.now();
-        const dt = now - lastPointerTime.current;
-        if (dt > 0 && dt < 100) {
-            velocity.current = Math.max(-15, Math.min(15, -(touch.clientX - lastPointerX.current) / dt));
-        }
-        lastPointerX.current = touch.clientX;
-        lastPointerTime.current = now;
-    };
-
-    const onTouchEnd = () => {
-        if (!isModalOpen.current && Math.abs(velocity.current) > 0.1) {
-            momentum.current = true;
-        }
-        isPaused.current = isModalOpen.current;
-    };
 
     const modalSwipeX = useRef(0);
 
@@ -193,7 +60,10 @@ export default function InstagramSection() {
         return () => window.removeEventListener("keydown", onKey);
     }, [selectedIndex]);
 
-    const doubled = [...images, ...images];
+    const rows = [
+        images.filter((_, i) => i % 2 === 0).map((image, i) => ({ image, index: i * 2 })),
+        images.filter((_, i) => i % 2 === 1).map((image, i) => ({ image, index: i * 2 + 1 })),
+    ];
 
     return (
         <section id="instagram" className="scroll-mt-[88px] md:scroll-mt-28 py-16">
@@ -228,41 +98,50 @@ export default function InstagramSection() {
                 </p>
             </div>
 
-            {/* Carousel */}
-            <div className="relative">
-                <div
-                    ref={containerRef}
-                    className="overflow-x-hidden no-scrollbar select-none cursor-grab active:cursor-grabbing pb-4"
-                    style={{ touchAction: "pan-y" }}
-                    onMouseDown={onMouseDown}
-                    onTouchStart={onTouchStart}
-                    onTouchMove={onTouchMove}
-                    onTouchEnd={onTouchEnd}
-                >
-                    <div className="flex gap-8 py-8 px-4" style={{ width: "max-content" }}>
-                        {doubled.map((image, i) => (
-                            <div
-                                key={i}
-                                className="flex-shrink-0 cursor-pointer group transition-transform duration-300 hover:-translate-y-2"
-                                style={{ transform: `rotate(${ROTATIONS[i % ROTATIONS.length]}deg)` }}
-                                onClick={() => {
-                                    if (!hasDragged.current) setSelectedIndex(i % images.length);
-                                }}
-                            >
-                                <div className="bg-white p-3 pb-8 shadow-[0_8px_30px_rgba(0,0,0,0.18)] rounded-sm w-52 md:w-60">
-                                    <div className="overflow-hidden w-full aspect-square">
-                                        <img
-                                            src={image.src}
-                                            alt={image.alt}
-                                            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                                            loading="lazy"
-                                        />
-                                    </div>
-                                </div>
-                            </div>
-                        ))}
+            {/* Carousel: dos filas en sentidos opuestos, como las reseñas */}
+            <style>{`
+                @keyframes instagram-row-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+                @keyframes instagram-row-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+                .instagram-row { animation: instagram-row-left 70s linear infinite; }
+                .instagram-row-reverse { animation: instagram-row-right 70s linear infinite; }
+                .instagram-rows:hover .instagram-row,
+                .instagram-rows:focus-within .instagram-row { animation-play-state: paused; }
+                @media (prefers-reduced-motion: reduce) {
+                    .instagram-row { animation: none; }
+                }
+            `}</style>
+            <div className="instagram-rows relative space-y-2 overflow-hidden py-2">
+                {rows.map((row, rowIndex) => (
+                    <div key={rowIndex} className="overflow-hidden">
+                        <div
+                            className={`flex gap-6 py-5 px-3 ${rowIndex === 1 ? "instagram-row instagram-row-reverse" : "instagram-row"}`}
+                            style={{ width: "max-content" }}
+                        >
+                            {[...row, ...row].map(({ image, index }, i) => (
+                                <button
+                                    key={`${index}-${i}`}
+                                    type="button"
+                                    aria-label={`Ampliar foto ${index + 1} de Instagram`}
+                                    className="flex-shrink-0 cursor-pointer group transition-transform duration-300 hover:-translate-y-2 focus:outline-none focus-visible:ring-4 focus-visible:ring-acento/50 rounded-sm"
+                                    style={{ transform: `rotate(${ROTATIONS[index % ROTATIONS.length]}deg)` }}
+                                    onClick={() => setSelectedIndex(index)}
+                                >
+                                    <span className="block bg-white p-3 pb-8 shadow-[0_8px_30px_rgba(0,0,0,0.18)] rounded-sm w-44 md:w-52">
+                                        <span className="block overflow-hidden w-full aspect-square">
+                                            <img
+                                                src={image.src}
+                                                alt={image.alt}
+                                                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                                                loading="lazy"
+                                                draggable={false}
+                                            />
+                                        </span>
+                                    </span>
+                                </button>
+                            ))}
+                        </div>
                     </div>
-                </div>
+                ))}
             </div>
 
             {/* Lightbox */}
