@@ -8,49 +8,49 @@ type Review = {
     date: string;
     text: string;
     photo?: string;
-    source?: 'Google' | 'Click&Boat';
+    source?: 'Google' | 'Click&Boat' | 'Google y Click&Boat';
     rating?: number;
 };
 
 const reviews: Review[] = [
     {
         name: "Manuel Navarro",
-        date: "diciembre de 2026",
+        date: "septiembre de 2026",
         text: "Una aventura estupenda en familia. Juan Carlos un estupendo capitán y el barco fue un maravilla. Muchas gracias!!",
     },
     {
         name: "Laura López",
-        date: "diciembre de 2026",
+        date: "agosto de 2026",
         text: "Fuimos 5 amigas y la verdad es que Juan Carlos no pudo estar más atento con nosotras y el barco era precioso, repetiríamos sin duda!",
     },
     {
         name: "María Cantarero",
-        date: "noviembre de 2026",
+        date: "julio de 2026",
         text: "Gran experiencia! Sin duda lo mejor de nuestra despedida de soltera. Gracias al capitán por el servicio y la atención en todo momento.",
     },
     {
         name: "Olga Garre",
-        date: "noviembre de 2026",
+        date: "agosto de 2026",
         text: "Una experiencia absolutamente inolvidable. El paseo en barco nos encantó de principio a fin. El barco es muy bonito, pero lo mejor de todo fue Juan Carlos, un tío encantador, súper amable y atento, que hizo que nos sintiéramos como en casa desde el primer momento. Se nota que disfruta de lo que hace y que pone muchísimo cariño en cada detalle. Fue mucho más que un paseo en barco: fue una experiencia para guardar en el recuerdo. Gracias!",
     },
     {
         name: "Anaís Solana",
-        date: "octubre de 2026",
+        date: "julio de 2026",
         text: "Una tarde de cine con una puesta de sol simplemente espectacular. Nuestro capitán Juan Carlos fantástico súper atento a todo. Ha sido una experiencia maravillosa, repetiremos seguro....",
     },
     {
         name: "Francisco José Argandoña Hernández",
-        date: "octubre de 2026",
+        date: "julio de 2026",
         text: "Una experiencia maravillosa, Juan Carlos súper encantador, en todo momento se preocupa por sus clientes. Volvería a repetir la experiencia sin duda. Travesía de 10",
     },
     {
         name: "Marta Linares Hdez. Pinilla",
-        date: "octubre de 2026",
+        date: "julio de 2026",
         text: "Toda una experiencia!! Juan Carlos encantador, atento, agradable, pendiente de nuestras necesidades siendo super respetuoso. El velero lo mismo que la puesta de sol... imprescindible ya en nuestra escapada anual a La Manga. 10000000% recomendable",
     },
     {
         name: "Rosana",
-        date: "13-09-2026",
+        date: "septiembre de 2026",
         source: "Click&Boat",
         text: "¡Una experiencia maravillosa de principio a fin! No podemos estar más contentos y satisfechos con el día que pasamos. Juan Carlos fue súper simpático, amable y atento en todo momento. Se preocupó de que no nos faltara absolutamente nada y nos hizo sentir muy cómodos desde el primer momento. Su cercanía, su buen humor y su forma de estar, hicieron que el día fuera todavía más especial. Sin duda, repetiríamos la experiencia con él con los ojos cerrados. ¡Muchísimas gracias, Juan Carlos, por hacernos pasar un día tan bonito y especial! Nos llevamos un recuerdo increíble y una experiencia de 10. 💙⛵✨",
     },
@@ -86,59 +86,119 @@ const reviews: Review[] = [
     },
     {
         name: "Ana-María Barquero López",
-        date: "06-09-2025",
+        date: "agosto de 2025",
         text: "Qué día tan especial vivimos en el Lobo del Mar! Juan Carlos no solo es un gran patrón, sino también un anfitrión de primera: simpático, atento y con un gran amor por el mar que contagia a todos a bordo. Nos llevó a lugares mágicos donde pudimos nadar, relajarnos, admirar y desconectar de todo. Fue mucho más que una salida en barco, fue una experiencia que quedará en nuestra memoria para siempre. El barco está en excelentes condiciones, muy cómodo y muy bien equipado. ¡Gracias!",
     },
     {
         name: "Miguel Ángel Muñoz",
-        date: "09-08-2025",
+        date: "julio de 2025",
+        source: "Google y Click&Boat",
         photo: "/home/opiniones/miguel_angel_munoz.png",
         text: "Una experiencia espectacular. Todo lo relativo al barco estaba genial, muy bien equipado, limpieza perfecta, etc. Y en cuanto al patrón Juan Carlos, sencillamente lo mejor del viaje, un muchacho agradable, enrollado, amable y muy atento de todo lo que fuimos necesitando, nos aconsejó todo lo necesario, nos fue dando indicaciones de cada sitio que pasábamos, datos curiosos, etc. La verdad que si el barco ya merece la pena de por sí, el que lo lleve Juan Carlos le da un plus para un día de 10! Ya le dijimos que repetiremos con él el verano que viene sin ninguna duda. Totalmente recomendable.",
     },
     {
         name: "María Valor",
-        date: "16-08-2025",
+        date: "agosto de 2025",
         photo: "/home/opiniones/maria_valor.png",
         text: "Pasamos un día estupendo!!! Gran barco, súper cómodo y patrón muy simpático. Repetiríamos sin dudarlo.",
     },
     {
         name: "Eva Zingoni",
-        date: "02-08-2025",
+        date: "julio de 2025",
         text: "Un día espectacular e inolvidable a bordo de este barco maravilloso en La Manga! Juan Carlos es una persona seria y adorable y se preocupa por todo y todos. No duden ni un minuto en pasar un día o más navegando con él!",
     },
     {
         name: "Cristina",
-        date: "23-08-2025",
+        date: "junio de 2025",
         text: "Una experiencia increíble en alta mar. Estuve con unas amigas en el velero con Juan Carlos como patrón y no puedo estar más contenta con la experiencia. Es super amable, atento y muy profesional. Te respeta totalmente tu espacio e intimidad, pero siempre está disponible para resolver cualquier duda o ayudarte con lo que necesites. Además, se adapta a cualquier imprevisto y lo hace todo muy fácil. Sin duda, lo recomiendo 100% si quieres pasar un día diferente y especial navegando.",
     },
     {
         name: "Guillermo Villalba Cuesta",
-        date: "12-07-2025",
+        date: "junio de 2025",
         photo: "/home/opiniones/guillermo_villalba.png",
         text: "La experiencia de navegar el fin de semana completo con Juan Carlos, el patrón de Katmandú y gerente de Lobo de Mar Charter, fue impresionante. No solo es excelente en su trabajo, super atento con todo, pero además una gran persona con la que apetece estar en el velero, compartiendo y conversando sobre la navegación o cualquier otro tema. Siempre fue más allá para que nuestra experiencia fuese increíble, disfrutando de sitios tan bonitos como la isla de Tabarca o Cabo Roig. Sin lugar a duda recomendaría a Juan Carlos y su servicio de charter de día o fin de semana completo, es una opción segura con la cual vas a poder disfrutar de tu familia y amigos de una manera diferente y muy especial.",
     },
     {
         name: "Victoria Puche",
-        date: "30-08-2025",
+        date: "julio de 2025",
         text: "No pudimos elegir mejor barco y compañía! Juan Carlos fue muy agradable y cuidó cada detalle. Nos lo pasamos espectacular y sin duda repetiremos!",
     },
     {
         name: "Chus S.O.S",
-        date: "13-09-2025",
+        date: "agosto de 2025",
         photo: "/home/opiniones/chus.png",
         text: "Muy buen trato, muy recomendable, repetiremos seguro.",
     },
     {
         name: "Fernando Mendoza",
-        date: "19-07-2025",
+        date: "junio de 2025",
         photo: "/home/opiniones/fernando_mendoza.png",
         text: "Un barco espectacular y lleno de detalles. El capitán, un lobo de mar experimentado que surcó las olas con majestuosidad. Sin duda repetiré.",
     },
     {
         name: "Julio Requena Pico",
-        date: "03-08-2025",
+        date: "agosto de 2025",
         photo: "/home/opiniones/julio_requena.png",
         text: "Una experiencia increíble, con compañía inmejorable.",
+    },
+    {
+        name: "Alejandro López",
+        date: "junio de 2025",
+        text: "Una experiencia mágica que repetiría mil veces. Excelente servicio, barco en perfectas condiciones y total libertad para parar y bañarnos cuando queríamos. Sin duda 10/10 y repetiré el verano que viene.",
+    },
+    {
+        name: "Paula",
+        date: "julio de 2025",
+        source: "Click&Boat",
+        text: "Experiencia increíble, Juan Carlos es un excelente patrón de barco, ha hecho que pasemos un día estupendo. Hemos estado muy a gusto. El velero está perfectamente equipado y es muy cómodo. Recomendadísimo 100%",
+    },
+    {
+        name: "Elisenda",
+        date: "agosto de 2025",
+        source: "Click&Boat",
+        text: "Una experiencia genial. Pasamos el día con unos amigos en el velero de Juan Carlos. Tiene una tabla de paddle surf y una colchoneta. Puedes llevar tu comida y bebida. Juan Carlos te aconseja el mejor trayecto y destino según la meteorología y el estado del mar, ofreciéndote varias alternativas. Juan Carlos en todo momento estuvo súper atento y es muy amable. Todo fueron facilidades. ¡Repetiremos!",
+    },
+    {
+        name: "Inmaculada",
+        date: "agosto de 2025",
+        source: "Click&Boat",
+        text: "Ha sido una experiencia fantástica. Juan Carlos nos ha hecho pasar un día inolvidable, sin duda repetiremos y lo recomendaremos. Muchas gracias.",
+    },
+    {
+        name: "Ana",
+        date: "junio de 2025",
+        source: "Click&Boat",
+        text: "Experiencia increíble. El barco una pasada y Juan Carlos un 10, pendiente de nosotras, atento, nos amarró colchonetas al barco para bañarnos en alta mar. Pasamos un día espectacular. Recomendamos y repetiremos.",
+    },
+    {
+        name: "Carmen",
+        date: "junio de 2025",
+        source: "Click&Boat",
+        text: "La comunicación con Juan Carlos ha sido de 10, muy atento en todo momento. El día de navegación también de 10, disfrutamos mucho de la navegación, del fondeo en Cabo de Palos y de los baños. Éramos un grupo de amigos, algunos con experiencia en navegación y otros no, y el plan se adaptó perfectamente a los gustos de todos. Es una gran opción para pasar un buen día en el mar. Volveremos!!",
+    },
+    {
+        name: "Beatriz",
+        date: "agosto de 2024",
+        source: "Click&Boat",
+        text: "Patrón super amable, pendiente todo el rato de lo que necesitas y que estés a gusto. Los niños lo han pasado genial, nos dejó tabla de pádel surf, y gafas con snorkel. El barco muy cuidado, y chalecos de los niños nuevos y con baliza. ¡Repetiremos!",
+    },
+    {
+        name: "Carmen María",
+        date: "agosto de 2024",
+        source: "Click&Boat",
+        text: "Ha sido nuestra primera vez y hemos terminado encantados. Juan Carlos ha sido muy atento y se ha ocupado de todas nuestras necesidades, atento continuamente de que estuviéramos bien y ofreciendo todo tipo de comodidades. Además teníamos previsto navegar la tarde anterior y como hacía mal tiempo nos sugirió cambiar el día para que todo fuera estupendo y así resultó. Sin duda repetiríamos con él y su barco.",
+    },
+    {
+        name: "María",
+        date: "agosto de 2024",
+        source: "Click&Boat",
+        text: "La navegación en el barco Katmandú fue una maravilla. Nos acogió de 10, súper atento y el barco perfecto y súper confortable. Repetiremos sin duda. Recomendable 100%. Gracias por todo Juan Carlos!",
+    },
+    {
+        name: "Anton",
+        date: "agosto de 2024",
+        source: "Click&Boat",
+        text: "Experiencia top y Juan Carlos el patrón persona increíble que te da todo tipo de facilidades para disfrutar al máximo.",
     },
 ];
 
@@ -177,7 +237,7 @@ function Stars({ rating = 5, className = "text-sm" }: { rating?: number; classNa
 function SourceLabel({ source = 'Google' }: { source?: Review['source'] }) {
     return (
         <div className="flex items-center gap-1.5 pt-2 border-t border-gray-100">
-            {source === 'Google' ? <GoogleLogo size={14} /> : <span aria-hidden="true" className="text-azul text-sm">⛵</span>}
+            {source !== 'Click&Boat' ? <GoogleLogo size={14} /> : <span aria-hidden="true" className="text-azul text-sm">⛵</span>}
             <span className="text-xs text-gris-claro">Reseña de {source}</span>
         </div>
     );
@@ -245,7 +305,7 @@ export default function OpinionesSection() {
                         </a>
                     </span>
                     <span className="hidden sm:inline text-gris-claro" aria-hidden="true">|</span>
-                    <span className="text-gris-claro"><span aria-hidden="true">⛵</span> 5 reseñas en <span className="font-semibold text-gris-oscuro">Click&amp;Boat</span></span>
+                    <span className="text-gris-claro"><span aria-hidden="true">⛵</span> 15 reseñas en <span className="font-semibold text-gris-oscuro">Click&amp;Boat</span></span>
                 </div>
             </div>
 
