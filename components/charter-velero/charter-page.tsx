@@ -36,13 +36,13 @@ export default function CharterPage() {
         </div>
 
         {/* Paquetes */}
-        <h2 className="text-3xl font-bold text-azul-oscuro mb-6">Paquetes y Precios</h2>
+        <h2 className="text-3xl font-bold text-azul-oscuro mb-6">Experiencias y Precios</h2>
         <div className="grid md:grid-cols-2 gap-6 mb-12">
           {[
-            { duration: "2 Horas", subtitle: "Puesta de sol", price: "200€", features: ["Atardecer", "Aguas calmadas", "Parejas"] },
-            { duration: "4 Horas", subtitle: "Media jornada", price: "300€", features: ["Navegación", "Snorkel", "Familias"] },
-            { duration: "6 Horas", subtitle: "Jornada ampliada", price: "390€", features: ["Múltiples fondeos", "Isla Grosa", "Comida"] },
-            { duration: "8 Horas", subtitle: "Jornada completa", price: "480€", features: ["Experiencia total", "3-4 paradas", "Grupos"] }
+            { duration: "Atardecer Lobo de Mar Premium", subtitle: "3 horas · 19:00-22:00", price: "340€", features: ["Baño al atardecer", "Regreso de noche", "La Manga iluminada"] },
+            { duration: "Escapada Katmandú", subtitle: "4 horas · 10:00-14:00", price: "300€", features: ["Navegación", "Baño y snorkel", "Paddle surf"] },
+            { duration: "Travesía Lobo de Mar", subtitle: "6 horas · horario a convenir", price: "390€", features: ["Un destino principal", "Fondeo largo", "Sin prisas"] },
+            { duration: "Gran Travesía Lobo de Mar", subtitle: "8 horas · horario a convenir", price: "480€", features: ["Ruta más completa", "Más fondeos", "Día entero de mar"] }
           ].map((pkg, i) => (
             <div key={i} className="servicio-card bg-white rounded-lg p-6 border border-azul-claro/20">
               <h3 className="text-2xl font-bold text-azul mb-1">{pkg.duration}</h3>

@@ -6,7 +6,7 @@ const jsonLdCharterService = {
   "@context": "https://schema.org",
   "@type": "Service",
   "name": "Charter de Velero con Patrón en La Manga",
-  "description": "Alquiler privado de velero con patrón profesional en La Manga del Mar Menor. Excursiones personalizadas de 2 a 8 horas para grupos de hasta 6 personas. Incluye snorkel, paddle surf, ducha de agua dulce.",
+  "description": "Alquiler privado de velero con patrón profesional en La Manga del Mar Menor. Experiencias privadas de 3 a 8 horas para grupos de hasta 6 personas. Incluye snorkel, paddle surf, ducha de agua dulce.",
   "url": `${SITE_URL}/charter-velero-con-patron`,
   "provider": {
     "@type": "Organization",
@@ -26,35 +26,31 @@ const jsonLdCharterService = {
     "itemListElement": [
       {
         "@type": "Offer",
-        "name": "Charter 2 Horas (Puesta de Sol)",
-        "description": "Excursión especial al atardecer con vistas panorámicas del Mar Menor.",
-        "price": "200",
+        "name": "Atardecer Lobo de Mar Premium - 3 horas",
+        "description": "Baño y atardecer con regreso de noche viendo La Manga iluminada, de 19:00 a 22:00.",
+        "price": "340",
         "priceCurrency": "EUR",
-        "priceValidUntil": "2025-12-31",
       },
       {
         "@type": "Offer",
-        "name": "Charter 4 Horas",
-        "description": "Media jornada de navegación y snorkel en los mejores fondeos.",
+        "name": "Escapada Katmandú - 4 horas",
+        "description": "Escapada privada de 10:00 a 14:00 con baño, paddle surf y snorkel.",
         "price": "300",
         "priceCurrency": "EUR",
-        "priceValidUntil": "2025-12-31",
       },
       {
         "@type": "Offer",
-        "name": "Charter 6 Horas",
-        "description": "Jornada completa con paradas múltiples para snorkel y baños.",
+        "name": "Travesía Lobo de Mar - 6 horas",
+        "description": "Un destino principal y un fondeo largo para baño y snorkel. Horario a convenir.",
         "price": "390",
         "priceCurrency": "EUR",
-        "priceValidUntil": "2025-12-31",
       },
       {
         "@type": "Offer",
-        "name": "Charter 8 Horas",
-        "description": "Experiencia completa del día: navegación, snorkel, comida a bordo.",
+        "name": "Gran Travesía Lobo de Mar - 8 horas",
+        "description": "La ruta más completa, con más tiempo de navegación y fondeos. Horario a convenir.",
         "price": "480",
         "priceCurrency": "EUR",
-        "priceValidUntil": "2025-12-31",
       },
     ],
   },
@@ -66,8 +62,8 @@ const jsonLdCharterService = {
 };
 
 export const metadata: Metadata = {
-  title: "Charter Velero con Patrón La Manga | Alquiler Privado desde 200€",
-  description: "Charter privado de velero con patrón profesional en La Manga del Mar Menor. Excursiones personalizadas de 2-8 horas para grupos de hasta 6 personas. Snorkel, fondeo, puesta de sol. Desde 200€.",
+  title: "Charter Velero con Patrón La Manga | Alquiler Privado desde 300€",
+  description: "Charter privado de velero con patrón profesional en La Manga del Mar Menor. Experiencias privadas de 3 a 8 horas para grupos de hasta 6 personas. Snorkel, fondeo, puesta de sol. Desde 300€.",
   keywords: [
     "charter velero La Manga",
     "alquiler velero con patrón",
@@ -81,7 +77,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Charter Velero con Patrón La Manga | Alquiler Privado",
-    description: "Alquila un velero privado con patrón profesional en La Manga. 2-8 horas de navegación, snorkel y fondeo. Grupos hasta 6 personas.",
+    description: "Alquila un velero privado con patrón profesional en La Manga. Experiencias de 3 a 8 horas, snorkel y fondeo. Grupos hasta 6 personas.",
     url: `${SITE_URL}/charter-velero-con-patron`,
     type: "website",
     images: [

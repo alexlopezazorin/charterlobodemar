@@ -9,32 +9,32 @@ const jsonLdPricing = {
   "offers": [
     {
       "@type": "Offer",
-      "name": "Charter 2 Horas - Puesta de Sol",
-      "description": "Excursión especial al atardecer. Horario: 19:30-21:30. Perfecto para parejas y pequeños grupos.",
-      "price": "200",
+      "name": "Atardecer Lobo de Mar Premium - 3 horas",
+      "description": "Baño y atardecer con regreso de noche viendo La Manga iluminada. Horario: 19:00-22:00.",
+      "price": "340",
       "url": `${SITE_URL}/precios-charter`,
       "availability": "https://schema.org/PreOrder",
     },
     {
       "@type": "Offer",
-      "name": "Charter 4 Horas",
-      "description": "Media jornada de navegación. Dos horarios: 10:00-14:00 o 16:00-20:00. Incluye parada para snorkel.",
+      "name": "Escapada Katmandú - 4 horas",
+      "description": "Escapada privada de 10:00 a 14:00 con baño, paddle surf y snorkel.",
       "price": "300",
       "url": `${SITE_URL}/precios-charter`,
       "availability": "https://schema.org/PreOrder",
     },
     {
       "@type": "Offer",
-      "name": "Charter 6 Horas",
-      "description": "Jornada de 6 horas con múltiples paradas para snorkel y baños. Horario flexible según grupo.",
+      "name": "Travesía Lobo de Mar - 6 horas",
+      "description": "Un destino principal y un fondeo largo para baño y snorkel. Horario a convenir.",
       "price": "390",
       "url": `${SITE_URL}/precios-charter`,
       "availability": "https://schema.org/PreOrder",
     },
     {
       "@type": "Offer",
-      "name": "Charter 8 Horas",
-      "description": "Jornada completa: navegación, snorkel, fondeos múltiples, posibilidad de llevar comida.",
+      "name": "Gran Travesía Lobo de Mar - 8 horas",
+      "description": "La ruta más completa, con más tiempo de navegación y fondeos. Horario a convenir.",
       "price": "480",
       "url": `${SITE_URL}/precios-charter`,
       "availability": "https://schema.org/PreOrder",
@@ -51,7 +51,7 @@ const jsonLdFaq = {
       "name": "¿Cuál es el precio mínimo para alquilar un velero en La Manga?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "El precio mínimo es 200€ para el charter de puesta de sol (2 horas, 19:30-21:30). Este incluye el velero completamente equipado, patrón profesional, combustible, material de snorkel y todos los equipos de seguridad.",
+        "text": "El precio mínimo es 300€ en temporada baja para la Escapada Katmandú de 4 horas. Este incluye el velero completamente equipado, patrón profesional, combustible, material de snorkel y todos los equipos de seguridad.",
       },
     },
     {
@@ -106,8 +106,8 @@ const jsonLdFaq = {
 };
 
 export const metadata: Metadata = {
-  title: "Precios Charter Velero La Manga | Desde 200€ | Alquiler con Patrón",
-  description: "Precios de charter en velero La Manga: desde 200€ (puesta de sol) a 480€ (8 horas). Incluye patrón, combustible, snorkel, seguro. Grupos hasta 6 personas.",
+  title: "Precios Charter Velero La Manga | Desde 300€ | Alquiler con Patrón",
+  description: "Precios de charter en velero La Manga: desde 300€ (Escapada Katmandú, 4 horas) a 480€ (Gran Travesía, 8 horas) en temporada baja. Incluye patrón, combustible, snorkel, seguro. Grupos hasta 6 personas.",
   keywords: [
     "precio charter La Manga",
     "alquiler velero precio",
@@ -120,8 +120,8 @@ export const metadata: Metadata = {
     canonical: `${SITE_URL}/precios-charter`,
   },
   openGraph: {
-    title: "Precios Charter Velero La Manga | Desde 200€",
-    description: "Alquila un velero con patrón desde 200€. 2-8 horas, grupos hasta 6 personas. Precio transparente, sin sorpresas.",
+    title: "Precios Charter Velero La Manga | Desde 300€",
+    description: "Alquila un velero con patrón desde 300€. Experiencias de 3 a 8 horas, grupos hasta 6 personas. Precio transparente, sin sorpresas.",
     url: `${SITE_URL}/precios-charter`,
     images: [
       {
