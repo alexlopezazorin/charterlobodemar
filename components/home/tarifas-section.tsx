@@ -8,7 +8,7 @@ const tarifas = [
         temporada: "Temporada Baja",
         periodo: "Del 1 de septiembre al 31 de mayo",
         opciones: [
-            { nombre: "Atardecer Lobo de Mar Premium · 3h", precio: 340, salida: "Atardecer Lobo de Mar Premium de 3 horas", horario: "19:00-22:00", descripcion: "Baño y atardecer, con regreso de noche viendo La Manga iluminada." },
+            { nombre: "Atardecer Lobo de Mar Premium · 3h", precio: 340, salida: "Atardecer Lobo de Mar Premium de 3 horas", horario: "19:00-22:00", descripcion: "Navegación, baño, puesta de sol y regreso disfrutando del skyline iluminado de La Manga." },
             { nombre: "Escapada Katmandú · 4h", precio: 300, salida: "Escapada Katmandú de 4 horas", horario: "10:00-14:00", descripcion: "La escapada perfecta para navegar, bañarte, paddle surf y snorkel." },
             { nombre: "Travesía Lobo de Mar · 6h", precio: 390, salida: "Travesía Lobo de Mar de 6 horas", horario: "Horario a convenir con el cliente", descripcion: "Un destino principal y un fondeo largo, sin prisas." },
             { nombre: "Gran Travesía Lobo de Mar · 8h", precio: 480, salida: "Gran Travesía Lobo de Mar de 8 horas", horario: "Horario a convenir con el cliente", descripcion: "La ruta más completa, con más tiempo de navegación y fondeos." },
@@ -18,7 +18,7 @@ const tarifas = [
         temporada: "Temporada Alta",
         periodo: "Del 1 de junio al 31 de agosto",
         opciones: [
-            { nombre: "Atardecer Lobo de Mar Premium · 3h", precio: 390, salida: "Atardecer Lobo de Mar Premium de 3 horas", horario: "19:00-22:00", descripcion: "Baño y atardecer, con regreso de noche viendo La Manga iluminada." },
+            { nombre: "Atardecer Lobo de Mar Premium · 3h", precio: 390, salida: "Atardecer Lobo de Mar Premium de 3 horas", horario: "19:00-22:00", descripcion: "Navegación, baño, puesta de sol y regreso disfrutando del skyline iluminado de La Manga." },
             { nombre: "Escapada Katmandú · 4h", precio: 350, salida: "Escapada Katmandú de 4 horas", horario: "10:00-14:00", descripcion: "La escapada perfecta para navegar, bañarte, paddle surf y snorkel." },
             { nombre: "Travesía Lobo de Mar · 6h", precio: 440, salida: "Travesía Lobo de Mar de 6 horas", horario: "Horario a convenir con el cliente", descripcion: "Un destino principal y un fondeo largo, sin prisas." },
             { nombre: "Gran Travesía Lobo de Mar · 8h", precio: 530, salida: "Gran Travesía Lobo de Mar de 8 horas", horario: "Horario a convenir con el cliente", descripcion: "La ruta más completa, con más tiempo de navegación y fondeos." },

@@ -39,7 +39,7 @@ export default function CharterPage() {
         <h2 className="text-3xl font-bold text-azul-oscuro mb-6">Experiencias y Precios</h2>
         <div className="grid md:grid-cols-2 gap-6 mb-12">
           {[
-            { duration: "Atardecer Lobo de Mar Premium", subtitle: "3 horas · 19:00-22:00", price: "340€", features: ["Baño al atardecer", "Regreso de noche", "La Manga iluminada"] },
+            { duration: "Atardecer Lobo de Mar Premium", subtitle: "3 horas · 19:00-22:00", price: "340€", features: ["Navegación y baño", "Puesta de sol", "Skyline iluminado de La Manga"] },
             { duration: "Escapada Katmandú", subtitle: "4 horas · 10:00-14:00", price: "300€", features: ["Navegación", "Baño y snorkel", "Paddle surf"] },
             { duration: "Travesía Lobo de Mar", subtitle: "6 horas · horario a convenir", price: "390€", features: ["Un destino principal", "Fondeo largo", "Sin prisas"] },
             { duration: "Gran Travesía Lobo de Mar", subtitle: "8 horas · horario a convenir", price: "480€", features: ["Ruta más completa", "Más fondeos", "Día entero de mar"] }

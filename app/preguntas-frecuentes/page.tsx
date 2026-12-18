@@ -60,7 +60,7 @@ const jsonLdService = {
       {
         "@type": "Offer",
         "name": "Atardecer Lobo de Mar Premium - 3 horas",
-        "description": "Baño y atardecer con regreso de noche viendo La Manga iluminada. Horario: 19:00-22:00.",
+        "description": "Navegación, baño, puesta de sol y regreso disfrutando del skyline iluminado de La Manga. Horario: 19:00-22:00.",
         "price": "340",
         "priceCurrency": "EUR",
         "availability": "https://schema.org/PreOrder",
