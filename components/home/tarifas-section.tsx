@@ -92,7 +92,6 @@ export default function TarifasSection() {
                                             <span className="text-right">
                                                 <span className="block text-acento font-bold text-lg">{opcion.precio} €</span>
                                                 <span className="block text-gris-claro text-xs">por barco completo</span>
-                                                <span className="block text-gris-claro text-xs">≈ {(opcion.precio / 6).toFixed(2).replace(".", ",")} €/persona si sois 6</span>
                                             </span>
                                         </div>
                                         <p className="text-gris-claro text-sm">{opcion.horario}</p>
