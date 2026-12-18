@@ -21,7 +21,7 @@ export default function PreciosPage() {
           <div className="border-2 border-azul-claro/30 rounded-lg p-8 hover:shadow-xl transition servicio-card">
             <div className="mb-6">
               <h3 className="text-3xl font-bold text-azul mb-2">Atardecer Lobo de Mar Premium</h3>
-              <p className="text-gris-claro text-lg">3 horas · baño, atardecer y regreso de noche</p>
+              <p className="text-gris-claro text-lg">3 horas · Navegación, baño, puesta de sol y regreso disfrutando del skyline iluminado de La Manga.</p>
             </div>
 
             <div className="mb-6">
