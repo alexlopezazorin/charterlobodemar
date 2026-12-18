@@ -13,7 +13,7 @@ export default function PreciosPage() {
 
         <h2 className="text-3xl font-bold text-azul-oscuro mb-4">Nuestros Paquetes</h2>
         <p className="text-gris-claro mb-8 bg-azul-claro/10 p-4 rounded-lg">
-          <strong>Temporada Baja</strong> (1 Sep - 30 Jun) | <strong>Temporada Alta</strong> (1 Jul - 31 Ago)
+          <strong>Temporada Baja</strong> (1 Sep - 31 May) | <strong>Temporada Alta</strong> (1 Jun - 31 Ago)
         </p>
 
         <div className="grid md:grid-cols-2 gap-8 mb-12">

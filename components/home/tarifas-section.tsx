@@ -6,7 +6,7 @@ import { whatsappSalidaUrl } from "@/lib/contact";
 const tarifas = [
     {
         temporada: "Temporada Baja",
-        periodo: "Del 1 de septiembre al 30 de junio",
+        periodo: "Del 1 de septiembre al 31 de mayo",
         opciones: [
             { nombre: "Charter Day 8h", precio: 480, salida: "el charter de 8 horas", horario: "Horario a convenir con el cliente" },
             { nombre: "Charter Day 6h", precio: 390, salida: "el charter de 6 horas", horario: "Horario a convenir con el cliente" },
@@ -16,7 +16,7 @@ const tarifas = [
     },
     {
         temporada: "Temporada Alta",
-        periodo: "Del 1 de julio al 31 de agosto",
+        periodo: "Del 1 de junio al 31 de agosto",
         opciones: [
             { nombre: "Charter Day 8h", precio: 530, salida: "el charter de 8 horas", horario: "Horario a convenir con el cliente" },
             { nombre: "Charter Day 6h", precio: 440, salida: "el charter de 6 horas", horario: "Horario a convenir con el cliente" },
