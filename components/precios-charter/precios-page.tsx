@@ -1,3 +1,4 @@
+import { whatsappUrl } from "@/lib/contact";
 export default function PreciosPage() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-azul-claro-fondo to-white">
@@ -275,7 +276,7 @@ export default function PreciosPage() {
           <h2 className="text-3xl font-bold mb-3">¿Listo para el alquiler de velero en La Manga?</h2>
           <p className="mb-6">Reserva tu charter y crea recuerdos inolvidables</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="https://wa.me/34637715281" className="bg-white text-azul font-bold py-3 px-8 rounded-lg hover:bg-azul-claro transition-colors cursor-pointer">
+            <a href={whatsappUrl()} className="bg-white text-azul font-bold py-3 px-8 rounded-lg hover:bg-azul-claro transition-colors cursor-pointer">
               WhatsApp: +34 637 715 281
             </a>
             <a href="mailto:lobodemarcharter@gmail.com" className="border-2 border-white text-white font-bold py-3 px-8 rounded-lg hover:bg-white/10 transition-colors cursor-pointer">

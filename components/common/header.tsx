@@ -10,28 +10,29 @@ export default function Header() {
     const [menuOpen, setMenuOpen] = useState(false)
     const pathname = usePathname()
     const isHome = pathname === '/'
-    const [visible, setVisible] = useState(() => pathname !== '/')
+    const [pastHero, setPastHero] = useState(false)
     const [ready, setReady] = useState(false)
+    const visible = !isHome || pastHero
 
     useEffect(() => {
-        if (!isHome) {
-            setVisible(true)
-            return
-        }
-
-        setReady(true)
-
-        setVisible(false)
+        if (!isHome) return
 
         const onScroll = () => {
             const hero = document.getElementById('inicio')
             if (!hero) return
-            setVisible(hero.getBoundingClientRect().bottom <= hero.offsetHeight * 0.75)
+            setPastHero(hero.getBoundingClientRect().bottom <= hero.offsetHeight * 0.75)
         }
 
+        const frame = window.requestAnimationFrame(() => {
+            setReady(true)
+            onScroll()
+        })
         window.addEventListener('scroll', onScroll, { passive: true })
-        return () => window.removeEventListener('scroll', onScroll)
-    }, [pathname])
+        return () => {
+            window.cancelAnimationFrame(frame)
+            window.removeEventListener('scroll', onScroll)
+        }
+    }, [isHome])
 
     return(
         <header className={`${isHome ? 'fixed' : 'sticky md:fixed'} top-0 left-0 w-full z-50 bg-azul-claro shadow-md ${isHome && ready ? 'transition-transform duration-300' : ''} ${visible ? 'translate-y-0' : '-translate-y-full'}`}>
@@ -41,13 +42,14 @@ export default function Header() {
                 <Link href="/"><img src="/logo.png" alt="logo" className="h-20 w-auto" /></Link>
 
                 <nav className="flex items-center gap-6 text-sm font-medium text-white">
-                    <a href="/#inicio" className="hover:text-gris-oscuro transition-colors">Inicio</a>
-                    <a href="/#info" className="hover:text-gris-oscuro transition-colors">Info</a>
-                    <a href="/#tarifas" className="hover:text-gris-oscuro transition-colors">Tarifas</a>
-                    <a href="/#ficha-tecnica" className="hover:text-gris-oscuro transition-colors">Ficha Técnica</a>
-                    <a href="/la-manga" className="hover:text-gris-oscuro transition-colors">La Manga del Mar Menor</a>
-                    <a href="/preguntas-frecuentes" className="hover:text-gris-oscuro transition-colors">Preguntas Frecuentes</a>
-                    <a href="/contacto" className="hover:text-gris-oscuro transition-colors">Contacto</a>
+                    <Link href="/#inicio" className="hover:text-gris-oscuro transition-colors">Inicio</Link>
+                    <Link href="/#info" className="hover:text-gris-oscuro transition-colors">Info</Link>
+                    <Link href="/#tarifas" className="hover:text-gris-oscuro transition-colors">Tarifas</Link>
+                    <Link href="/#ficha-tecnica" className="hover:text-gris-oscuro transition-colors">Ficha Técnica</Link>
+                    <Link href="/la-manga" className="hover:text-gris-oscuro transition-colors">La Manga del Mar Menor</Link>
+                    <Link href="/snorkel-velero-lamanga" className="hover:text-gris-oscuro transition-colors">Snorkel</Link>
+                    <Link href="/preguntas-frecuentes" className="hover:text-gris-oscuro transition-colors">Preguntas Frecuentes</Link>
+                    <Link href="/contacto" className="hover:text-gris-oscuro transition-colors">Contacto</Link>
                 </nav>
 
                 <div className="flex items-center gap-4 text-azul-oscuro">
@@ -75,13 +77,15 @@ export default function Header() {
             {/* Menú desplegable móvil */}
             {menuOpen && (
                 <div className="md:hidden flex flex-col px-6 pb-4 text-white font-medium">
-                    <a href="/#inicio" onClick={() => setMenuOpen(false)} className="py-3 border-b border-white/20">Inicio</a>
-                    <a href="/#info" onClick={() => setMenuOpen(false)} className="py-3 border-b border-white/20">Info</a>
-                    <a href="/#tarifas" onClick={() => setMenuOpen(false)} className="py-3 border-b border-white/20">Tarifas</a>
-                    <a href="/#ficha-tecnica" onClick={() => setMenuOpen(false)} className="py-3 border-b border-white/20">Ficha Técnica</a>
-                    <a href="/la-manga" onClick={() => setMenuOpen(false)} className="py-3 border-b border-white/20">La Manga del Mar Menor</a>
-                    <a href="/preguntas-frecuentes" onClick={() => setMenuOpen(false)} className="py-3 border-b border-white/20">Preguntas Frecuentes</a>
-                    <a href="/contacto" onClick={() => setMenuOpen(false)} className="py-3 border-b border-white/20">Contacto</a>
+                    <Link href="/#inicio" onClick={() => setMenuOpen(false)} className="py-3 border-b border-white/20">Inicio</Link>
+                    <Link href="/#info" onClick={() => setMenuOpen(false)} className="py-3 border-b border-white/20">Info</Link>
+                    <Link href="/#tarifas" onClick={() => setMenuOpen(false)} className="py-3 border-b border-white/20">Tarifas</Link>
+                    <Link href="/#ficha-tecnica" onClick={() => setMenuOpen(false)} className="py-3 border-b border-white/20">Ficha Técnica</Link>
+                    <Link href="/la-manga" onClick={() => setMenuOpen(false)} className="py-3 border-b border-white/20">La Manga del Mar Menor</Link>
+                    <Link href="/precios-charter" onClick={() => setMenuOpen(false)} className="py-3 border-b border-white/20">Precios detallados</Link>
+                    <Link href="/snorkel-velero-lamanga" onClick={() => setMenuOpen(false)} className="py-3 border-b border-white/20">Snorkel</Link>
+                    <Link href="/preguntas-frecuentes" onClick={() => setMenuOpen(false)} className="py-3 border-b border-white/20">Preguntas Frecuentes</Link>
+                    <Link href="/contacto" onClick={() => setMenuOpen(false)} className="py-3 border-b border-white/20">Contacto</Link>
                     <div className="flex gap-4 pt-4 text-azul-oscuro">
                         <a href="https://www.facebook.com/profile.php?id=61571894465835" target="_blank" rel="noopener noreferrer"><FacebookIcon className="h-6 w-6" /></a>
                         <a href="https://www.instagram.com/charterlobodemar/" target="_blank" rel="noopener noreferrer"><InstagramIcon className="h-7 w-7" /></a>

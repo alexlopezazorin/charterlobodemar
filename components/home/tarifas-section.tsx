@@ -1,25 +1,27 @@
 "use client";
 import { useRef, useState, useEffect } from "react";
+import Link from "next/link";
+import { whatsappSalidaUrl } from "@/lib/contact";
 
 const tarifas = [
     {
         temporada: "Temporada Baja",
-        periodo: "Del 1 de Septiembre al 30 de Junio",
+        periodo: "Del 1 de septiembre al 30 de junio",
         opciones: [
-            { nombre: "Charter Day 8h", precio: "480€", horario: "Horario a convenir con el cliente" },
-            { nombre: "Charter Day 6h", precio: "390€", horario: "Horario a convenir con el cliente" },
-            { nombre: "Charter 4h", precio: "300€", horario: "10:00-14:00 ó 16:00-20:00" },
-            { nombre: "Charter Puesta de Sol 2h", precio: "200€", horario: "19:30-21:30" },
+            { nombre: "Charter Day 8h", precio: 480, salida: "el charter de 8 horas", horario: "Horario a convenir con el cliente" },
+            { nombre: "Charter Day 6h", precio: 390, salida: "el charter de 6 horas", horario: "Horario a convenir con el cliente" },
+            { nombre: "Charter 4h", precio: 300, salida: "el charter de 4 horas", horario: "10:00-14:00 ó 16:00-20:00" },
+            { nombre: "Charter Puesta de Sol 2h", precio: 200, salida: "la salida de puesta de sol de 2 horas", horario: "Horario según la época del año" },
         ],
     },
     {
         temporada: "Temporada Alta",
-        periodo: "Del 1 de Julio al 31 de Agosto",
+        periodo: "Del 1 de julio al 31 de agosto",
         opciones: [
-            { nombre: "Charter Day 8h", precio: "530€", horario: "Horario a convenir con el cliente" },
-            { nombre: "Charter Day 6h", precio: "440€", horario: "Horario a convenir con el cliente" },
-            { nombre: "Charter 4h", precio: "350€", horario: "10:00-14:00 ó 16:00-20:00" },
-            { nombre: "Charter Puesta de Sol 2h", precio: "250€", horario: "20:00-22:00" },
+            { nombre: "Charter Day 8h", precio: 530, salida: "el charter de 8 horas", horario: "Horario a convenir con el cliente" },
+            { nombre: "Charter Day 6h", precio: 440, salida: "el charter de 6 horas", horario: "Horario a convenir con el cliente" },
+            { nombre: "Charter 4h", precio: 350, salida: "el charter de 4 horas", horario: "10:00-14:00 ó 16:00-20:00" },
+            { nombre: "Charter Puesta de Sol 2h", precio: 250, salida: "la salida de puesta de sol de 2 horas", horario: "Horario según la época del año" },
         ],
     },
 ];
@@ -69,7 +71,7 @@ export default function TarifasSection() {
             <div className="max-w-5xl mx-auto">
                 <div className="text-center mb-12">
                     <h2 className="text-azul-oscuro text-4xl font-bold mb-3">Tarifas</h2>
-                    <p className="text-gris-claro">Salidas para un máximo de 6 pasajeros en los chárter de día.</p>
+                    <p className="text-gris-claro">Precios por <strong>barco completo</strong> para grupos de hasta 6 personas, con patrón incluido e IVA incluido.</p>
                     <p className="text-gris-claro"><span className="font-bold">¿Quieres una Salida a Medida? Pregúntanos</span> sin ningún tipo de compromiso y lo planificamos juntos.</p>
                 </div>
 
@@ -85,25 +87,36 @@ export default function TarifasSection() {
                             <div className="flex flex-col divide-y divide-gray-100">
                                 {tarifa.opciones.map((opcion) => (
                                     <div key={opcion.nombre} className="py-4 flex flex-col gap-1">
-                                        <div className="flex justify-between items-center">
+                                        <div className="flex justify-between items-start gap-3">
                                             <span className="text-azul-oscuro font-semibold">{opcion.nombre}</span>
-                                            <span className="text-acento font-bold text-lg">{opcion.precio}</span>
+                                            <span className="text-right">
+                                                <span className="block text-acento font-bold text-lg">{opcion.precio} €</span>
+                                                <span className="block text-gris-claro text-xs">por barco completo</span>
+                                            </span>
                                         </div>
                                         <p className="text-gris-claro text-sm">{opcion.horario}</p>
+                                        <a
+                                            href={whatsappSalidaUrl(opcion.salida, tarifa.temporada)}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="mt-2 inline-flex w-fit items-center rounded-full border border-azul-oscuro px-4 py-2 text-sm font-bold text-azul-oscuro transition-colors hover:bg-azul-oscuro hover:text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-azul-claro"
+                                            aria-label={`Consultar disponibilidad para ${opcion.nombre} en ${tarifa.temporada.toLowerCase()}`}
+                                        >
+                                            Consultar esta salida
+                                        </a>
                                     </div>
                                 ))}
                             </div>
 
-                            <div className="flex flex-col items-center gap-2 mt-auto pt-2">
-                                <a
-                                    href="https://wa.me/637715281?text=Hola,%20quiero%20reservar%20una%20excursi%C3%B3n%20en%20barco%20para%20el%20siguiente%20fin%20de%20semana.%20%C2%BFTienes%20disponibilidad?"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="bg-azul-oscuro text-white font-bold py-3 px-8 rounded-full hover:bg-azul transition-colors duration-300"
-                                >
-                                    Reservar
-                                </a>
-                                <p className="text-gris-claro text-xs">IVA Incluido</p>
+                            <div className="mt-auto rounded-2xl bg-azul-claro-fondo p-4 text-sm text-gris-claro">
+                                <p className="font-bold text-azul-oscuro mb-2">Incluye</p>
+                                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1">
+                                    <li>✓ Patrón profesional</li>
+                                    <li>✓ Seguro de pasajeros</li>
+                                    <li>✓ Paddle surf</li>
+                                    <li>✓ Material de snorkel</li>
+                                </ul>
+                                <p className="mt-2 text-xs">Combustible según las condiciones de cada salida.</p>
                             </div>
                         </div>
                     ))}
@@ -118,6 +131,16 @@ export default function TarifasSection() {
                             }`}
                         > </div>
                     ))}
+                </div>
+
+                <div className="mt-10 rounded-3xl bg-white p-6 md:p-8">
+                    <h3 className="text-azul-oscuro text-2xl font-bold text-center mb-6">Reservar es así de fácil</h3>
+                    <ol className="grid gap-5 md:grid-cols-3 text-center">
+                        <li><span className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-acento font-bold text-white">1</span><p className="font-bold text-azul-oscuro">Consulta disponibilidad</p><p className="text-sm text-gris-claro mt-1">Indícanos la fecha, la salida y cuántas personas sois.</p></li>
+                        <li><span className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-acento font-bold text-white">2</span><p className="font-bold text-azul-oscuro">Confirma tu fecha</p><p className="text-sm text-gris-claro mt-1">Te confirmaremos la reserva y los siguientes pasos.</p></li>
+                        <li><span className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-acento font-bold text-white">3</span><p className="font-bold text-azul-oscuro">Recibe las indicaciones</p><p className="text-sm text-gris-claro mt-1">Te enviaremos la ubicación exacta y cómo preparar el embarque.</p></li>
+                    </ol>
+                    <p className="text-center mt-6"><Link href="/precios-charter" className="font-bold text-azul hover:text-azul-oscuro underline underline-offset-4">Ver precios y detalles de cada salida →</Link></p>
                 </div>
 
                 <p className="text-gris-claro text-sm text-center mt-8">Política de cancelación: Reembolso de la señal del 100% si se cancela antes de 3 días, del 50% de la señal 2 días antes de la llegada y 0% si se cancela el mismo día.</p>

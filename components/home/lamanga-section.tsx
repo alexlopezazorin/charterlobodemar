@@ -16,13 +16,14 @@ export default function LaMangaSection() {
                 <p className="text-gris-claro text-lg leading-relaxed mb-10">
                     A bordo de Katmandú, te llevamos a descubrir sus rincones más especiales: desde el Parque Natural de Calblanque hasta la Isla Perdiguera, pasando por calas de difícil acceso que solo se pueden alcanzar desde el mar.
                 </p>
-                <Link
-                    href="/la-manga"
-                    className="inline-flex items-center gap-2 bg-azul text-white font-semibold px-8 py-3 rounded-full hover:bg-azul-oscuro transition-colors duration-300"
-                >
-                    Descubre La Manga
-                    <span>→</span>
-                </Link>
+                <div className="flex flex-col sm:flex-row justify-center gap-4">
+                    <Link href="/la-manga" className="inline-flex justify-center items-center gap-2 bg-azul text-white font-semibold px-8 py-3 rounded-full hover:bg-azul-oscuro transition-colors duration-300">
+                        Descubre La Manga <span aria-hidden="true">→</span>
+                    </Link>
+                    <Link href="/snorkel-velero-lamanga" className="inline-flex justify-center items-center gap-2 border-2 border-azul text-azul font-semibold px-8 py-3 rounded-full hover:bg-azul hover:text-white transition-colors duration-300">
+                        Rutas de snorkel
+                    </Link>
+                </div>
             </div>
         </section>
     );
