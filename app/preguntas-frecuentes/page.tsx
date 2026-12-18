@@ -23,8 +23,8 @@ const jsonLdService = {
     "itemListElement": [
       {
         "@type": "Offer",
-        "name": "Charter Day 8h",
-        "description": "Excursión completa de 8 horas. Horario a convenir con el cliente.",
+        "name": "Gran Travesía Lobo de Mar - 8 horas",
+        "description": "La ruta más completa, con más tiempo de navegación y fondeos. Horario a convenir.",
         "price": "480",
         "priceCurrency": "EUR",
         "availability": "https://schema.org/PreOrder",
@@ -35,8 +35,8 @@ const jsonLdService = {
       },
       {
         "@type": "Offer",
-        "name": "Charter Day 6h",
-        "description": "Excursión de 6 horas. Horario a convenir con el cliente.",
+        "name": "Travesía Lobo de Mar - 6 horas",
+        "description": "Un destino principal y un fondeo largo para baño y snorkel. Horario a convenir.",
         "price": "390",
         "priceCurrency": "EUR",
         "availability": "https://schema.org/PreOrder",
@@ -47,8 +47,8 @@ const jsonLdService = {
       },
       {
         "@type": "Offer",
-        "name": "Charter 4h",
-        "description": "Excursión de 4 horas. Horarios: 10:00-14:00 ó 16:00-20:00.",
+        "name": "Escapada Katmandú - 4 horas",
+        "description": "Escapada privada de 10:00 a 14:00 con baño, paddle surf y snorkel.",
         "price": "300",
         "priceCurrency": "EUR",
         "availability": "https://schema.org/PreOrder",
@@ -59,9 +59,9 @@ const jsonLdService = {
       },
       {
         "@type": "Offer",
-        "name": "Charter Puesta de Sol 2h",
-        "description": "Excursión especial al atardecer. Horario: 19:30-21:30.",
-        "price": "200",
+        "name": "Atardecer Lobo de Mar Premium - 3 horas",
+        "description": "Baño y atardecer con regreso de noche viendo La Manga iluminada. Horario: 19:00-22:00.",
+        "price": "340",
         "priceCurrency": "EUR",
         "availability": "https://schema.org/PreOrder",
         "seller": {

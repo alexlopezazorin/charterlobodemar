@@ -76,7 +76,7 @@ const jsonLdHowTo = {
 
 export const metadata: Metadata = {
   title: "Snorkel en Velero La Manga | Mejores Spots Calblanque, Isla Grosa",
-  description: "Descubre el snorkel en La Manga del Mar Menor desde un velero privado. Calblanque, Isla Grosa, Isla Perdiguera. Fauna marina, aguas claras, fondeo protegido. Desde 200€.",
+  description: "Descubre el snorkel en La Manga del Mar Menor desde un velero privado. Calblanque, Isla Grosa, Isla Perdiguera. Fauna marina, aguas claras, fondeo protegido. Desde 300€.",
   keywords: [
     "snorkel La Manga",
     "snorkel velero La Manga",

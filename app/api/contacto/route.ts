@@ -2,10 +2,10 @@ import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
 const TIPOS_SALIDA = new Set([
-  "Puesta de sol (2 horas)",
-  "Charter de 4 horas",
-  "Charter de 6 horas",
-  "Charter de 8 horas",
+  "Atardecer Lobo de Mar Premium (3 horas)",
+  "Escapada Katmandú (4 horas)",
+  "Travesía Lobo de Mar (6 horas)",
+  "Gran Travesía Lobo de Mar (8 horas)",
   "Salida a medida",
 ]);
 

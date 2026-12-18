@@ -105,10 +105,10 @@ export default function Contacto() {
                                 <label htmlFor="tipoSalida" className="text-sm font-semibold text-gray-700">Tipo de salida*</label>
                                 <select id="tipoSalida" name="tipoSalida" required defaultValue="" className="border border-gray-200 rounded-xl px-4 py-3 text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#4381d1] focus:border-transparent transition bg-gray-50">
                                     <option value="" disabled>Selecciona una salida</option>
-                                    <option value="Puesta de sol (2 horas)">Puesta de sol (2 horas)</option>
-                                    <option value="Charter de 4 horas">Charter de 4 horas</option>
-                                    <option value="Charter de 6 horas">Charter de 6 horas</option>
-                                    <option value="Charter de 8 horas">Charter de 8 horas</option>
+                                    <option value="Atardecer Lobo de Mar Premium (3 horas)">Atardecer Lobo de Mar Premium (3 horas)</option>
+                                    <option value="Escapada Katmandú (4 horas)">Escapada Katmandú (4 horas)</option>
+                                    <option value="Travesía Lobo de Mar (6 horas)">Travesía Lobo de Mar (6 horas)</option>
+                                    <option value="Gran Travesía Lobo de Mar (8 horas)">Gran Travesía Lobo de Mar (8 horas)</option>
                                     <option value="Salida a medida">Salida a medida</option>
                                 </select>
                             </div>
