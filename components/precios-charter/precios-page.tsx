@@ -213,7 +213,7 @@ export default function PreciosPage() {
             <ul className="space-y-2 ml-4">
               <li>Comida y bebida (¡trae lo que quieras!)</li>
               <li>Protector solar (recomendamos traer)</li>
-              <li>Flotadores, colchonetas hinchables</li>
+              <li>Flotadores</li>
             </ul>
           </div>
         </div>
@@ -230,7 +230,7 @@ export default function PreciosPage() {
           <div className="border-b pb-6">
             <h3 className="text-lg font-bold text-azul-oscuro mb-3">¿Puedo cancelar o cambiar fecha?</h3>
             <p className="text-gris-claro">
-              Sí. Condiciones de cancelación: <strong>Cancelación 7+ días antes: 100% reembolso. Cancelación 3-6 días: 50% reembolso. Menos de 3 días: Sin reembolso</strong>. Cambios de fecha sin penalización si avisas con tiempo.
+              Sí. Condiciones de cancelación: <strong>Se devuelve el 100% de la señal si se cancela antes de 5 días de la salida, el 50% si se cancela entre 4 y 2 días antes, y el 0% si se cancela el día de antes o el mismo día de la salida</strong>. Cambios de fecha sin penalización si avisas con tiempo.
             </p>
           </div>
 

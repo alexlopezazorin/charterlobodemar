@@ -61,7 +61,7 @@ const jsonLdCharterService = {
   "aggregateRating": {
     "@type": "AggregateRating",
     "ratingValue": "5",
-    "reviewCount": "11",
+    "reviewCount": "19",
   },
 };
 
