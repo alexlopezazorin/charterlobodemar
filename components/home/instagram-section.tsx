@@ -13,9 +13,18 @@ const images = [
     { src: "/home/instagram/9.png", alt: "Foto de Instagram 9" },
     { src: "/home/instagram/10.png", alt: "Foto de Instagram 10" },
     { src: "/home/instagram/11.png", alt: "Foto de Instagram 11" },
+    { src: "/home/instagram/12.svg", alt: "Grupo de clientes en velero con Lobo de Mar Charter, foto publicada en Instagram en 2026" },
+    { src: "/home/instagram/13.svg", alt: "Grupo de clientes en velero con Lobo de Mar Charter, foto publicada en Instagram en 2026" },
+    { src: "/home/instagram/14.svg", alt: "Grupo de clientes en velero con Lobo de Mar Charter, foto publicada en Instagram en 2026" },
+    { src: "/home/instagram/15.svg", alt: "Grupo de clientes en velero con Lobo de Mar Charter, foto publicada en Instagram en 2026" },
+    { src: "/home/instagram/16.svg", alt: "Grupo de clientes en velero con Lobo de Mar Charter, foto publicada en Instagram en 2026" },
+    { src: "/home/instagram/17.svg", alt: "Grupo de clientes en velero con Lobo de Mar Charter, foto publicada en Instagram en 2026" },
+    { src: "/home/instagram/18.svg", alt: "Grupo de clientes en velero con Lobo de Mar Charter, foto publicada en Instagram en 2026" },
+    { src: "/home/instagram/19.svg", alt: "Grupo de clientes en velero con Lobo de Mar Charter, foto publicada en Instagram en 2026" },
+    { src: "/home/instagram/20.svg", alt: "Grupo de clientes en velero con Lobo de Mar Charter, foto publicada en Instagram en 2026" },
 ];
 
-const ROTATIONS = [-2.5, 1.8, -1.2, 2.2, -1.8, 1.2, -2.0, 1.5, -2.3, 1.6, -1.0];
+const ROTATIONS = [-2.5, 1.8, -1.2, 2.2, -1.8, 1.2, -2.0, 1.5, -2.3, 1.6, -1.0, 2.0, -1.5, 1.3, -2.1, 1.7, -1.1, 2.3, -1.7, 1.4];
 
 export default function InstagramSection() {
     const containerRef = useRef<HTMLDivElement>(null);
