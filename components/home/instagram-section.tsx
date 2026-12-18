@@ -127,11 +127,11 @@ export default function InstagramSection() {
                                     onClick={() => setSelectedIndex(index)}
                                 >
                                     <span className="block bg-white p-3 pb-8 shadow-[0_8px_30px_rgba(0,0,0,0.18)] rounded-sm w-44 md:w-52">
-                                        <span className="block overflow-hidden w-full aspect-square">
+                                        <span className="block overflow-hidden w-full aspect-[3/4] bg-white">
                                             <img
                                                 src={image.src}
                                                 alt={image.alt}
-                                                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                                                className="w-full h-full object-contain"
                                                 loading="lazy"
                                                 draggable={false}
                                             />
