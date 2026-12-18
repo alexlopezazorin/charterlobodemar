@@ -9,7 +9,7 @@ const images = [
 ];
 
 const stats = [
-    { value: "7+",   label: "Años de experiencia del patrón" },
+    { value: "+10",   label: "Años de experiencia del patrón" },
     { value: "+100", label: "Clientes satisfechos" },
     { value: "100%", label: "Reseñas de 5 estrellas" },
 ];

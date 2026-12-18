@@ -145,7 +145,7 @@ export default function TarifasSection() {
                     <p className="text-center mt-6"><Link href="/precios-charter" className="font-bold text-azul hover:text-azul-oscuro underline underline-offset-4">Ver precios y detalles de cada salida →</Link></p>
                 </div>
 
-                <p className="text-gris-claro text-sm text-center mt-8">Política de cancelación: Reembolso de la señal del 100% si se cancela antes de 3 días, del 50% de la señal 2 días antes de la llegada y 0% si se cancela el mismo día.</p>
+                <p className="text-gris-claro text-sm text-center mt-8">Política de cancelación: se devuelve el 100% de la señal si se cancela antes de 5 días de la salida, el 50% si se cancela entre 4 y 2 días antes, y el 0% si se cancela el día de antes o el mismo día de la salida.</p>
             </div>
         </section>
     );

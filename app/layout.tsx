@@ -134,7 +134,7 @@ const jsonLdBusiness = {
   "aggregateRating": {
     "@type": "AggregateRating",
     "ratingValue": "5",
-    "reviewCount": "11",
+    "reviewCount": "19",
     "bestRating": "5",
     "worstRating": "1",
   },
