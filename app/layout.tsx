@@ -34,6 +34,9 @@ export const metadata: Metadata = {
   creator: BUSINESS_NAME,
   publisher: BUSINESS_NAME,
   category: "Charter náutico",
+  verification: {
+    google: "mmSHHPq-0NF1jAYXX4YYgRgVaprlZxW6u7_4eFxCqOE",
+  },
   openGraph: {
     type: "website",
     locale: "es_ES",
