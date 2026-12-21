@@ -1,5 +1,6 @@
 'use client';
 
+import Image from "next/image";
 import { useRef, useState, useEffect, useCallback } from 'react';
 import { locations } from './la-manga-data';
 
@@ -183,11 +184,14 @@ export default function LaMangaCarousel() {
                                 className="flex-shrink-0 w-[280px] rounded-2xl overflow-hidden shadow-[0_4px_24px_rgba(0,0,0,0.1)] cursor-pointer bg-white"
                                 onClick={() => { if (!hasDragged.current) setSelectedIndex(i % locations.length); }}
                             >
-                                <img
+                                <Image
                                     src={loc.src}
-                                    alt={loc.label}
-                                    className="w-full block"
-                                    loading={i < 4 ? "eager" : "lazy"}
+                                    alt={`${loc.label} en La Manga del Mar Menor`}
+                                    width={1024}
+                                    height={1024}
+                                    sizes="280px"
+                                    className="w-full h-auto block"
+                                    loading="lazy"
                                 />
                                 <div className="p-4">
                                     <h3 className="font-bold text-gris-oscuro text-sm leading-tight">{loc.label}</h3>
@@ -232,10 +236,13 @@ export default function LaMangaCarousel() {
                             >
                                 ›
                             </button>
-                            <img
+                            <Image
                                 src={selected.src}
-                                alt={selected.label}
-                                className="w-full object-cover"
+                                alt={`${selected.label} en La Manga del Mar Menor`}
+                                width={1024}
+                                height={1024}
+                                sizes="(max-width: 768px) 100vw, 672px"
+                                className="w-full h-auto object-cover"
                                 style={{ maxHeight: '55vh' }}
                             />
                         </div>

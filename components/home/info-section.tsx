@@ -1,11 +1,13 @@
 'use client';
 
 import { useRef, useState, useEffect } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
 
 const images = [
-    { src: "/home/info/patron.png",   alt: "Clientes saltando desde Katmandú" },
-    { src: "/home/info/barco.png",    alt: "Puesta de Sol desde velero Katmandú" },
-    { src: "/home/info/clientes.png", alt: "Clientes disfrutando a bordo" },
+    { src: "/home/info/patron.png",   alt: "Baño desde el velero Katmandú en La Manga del Mar Menor" },
+    { src: "/home/info/barco.png",    alt: "Puesta de sol desde el velero Katmandú en La Manga" },
+    { src: "/home/info/clientes.png", alt: "Grupo disfrutando a bordo del velero Katmandú" },
 ];
 
 const stats = [
@@ -88,11 +90,13 @@ export default function InfoSection() {
                                 {images.map((img, i) => (
                                     <div
                                         key={i}
-                                        className="relative flex-shrink-0 aspect-[9/7] rounded-2xl overflow-hidden px-4"
+                                        className="flex-shrink-0 px-4"
                                         style={{ width: '100vw' }}
                                         onClick={() => { if (!hasSwiped.current) setSelectedIndex(i); }}
                                     >
-                                        <img src={img.src} alt={img.alt} className="w-full h-full object-cover rounded-2xl" />
+                                        <div className="relative aspect-[9/7] rounded-2xl overflow-hidden">
+                                            <Image src={img.src} alt={img.alt} fill sizes="100vw" loading="lazy" className="object-cover rounded-2xl" />
+                                        </div>
                                     </div>
                                 ))}
                             </div>
@@ -115,7 +119,7 @@ export default function InfoSection() {
                     <div className="hidden md:flex flex-col gap-3 w-64 flex-shrink-0">
                         {images.map((img) => (
                             <div key={img.alt} className="relative flex-1 min-h-0 rounded-2xl overflow-hidden">
-                                <img src={img.src} alt={img.alt} className="absolute inset-0 w-full h-full object-cover" />
+                                <Image src={img.src} alt={img.alt} fill sizes="256px" loading="lazy" className="object-cover" />
                             </div>
                         ))}
                     </div>
@@ -124,10 +128,10 @@ export default function InfoSection() {
                     <div className="order-1 md:order-none flex flex-col gap-6 md:max-w-lg">
                         <div className="pl-14">
                             <p className="text-acento font-semibold text-sm uppercase tracking-wider mb-2">Charter Lobo de Mar</p>
-                            <h2 className="text-azul-oscuro text-xl md:text-4xl font-bold leading-tight mb-4">Tu mejor escapada<br />en el Mar Menor</h2>
-                            <p className="text-gris-claro font-semibold mb-3">Rutas a medida y toda la magia del mar.</p>
-                            <p className="text-gris-claro">Con Lobo de Mar, cada travesía es una experiencia pensada para ti. Puedes convertir cualquier ocasión en un recuerdo inolvidable.</p>
-                            <p className="text-gris-claro mt-3">Solo te tienes que preocupar de disfrutar en alta mar, con estilo, tranquilidad y vistas únicas, ¡nosotros hacemos el resto!</p>
+                            <h2 className="text-azul-oscuro text-xl md:text-4xl font-bold leading-tight mb-4">Velero privado con patrón<br />en La Manga</h2>
+                            <p className="text-gris-claro font-semibold mb-3">Salidas privadas desde Puerto Tomás Maestre.</p>
+                            <p className="text-gris-claro">A bordo del Katmandú puedes navegar, bañarte y disfrutar de paddle surf y snorkel sin compartir el velero con otros clientes.</p>
+                            <p className="text-gris-claro mt-3">El patrón, con más de 10 años de experiencia, se encarga de la navegación. Consulta el <Link href="/charter-velero-con-patron" className="font-bold text-azul underline underline-offset-4">charter con patrón</Link>, los <Link href="/precios-charter" className="font-bold text-azul underline underline-offset-4">precios de cada salida</Link> o la experiencia del <Link href="/atardecer-velero-la-manga" className="font-bold text-azul underline underline-offset-4">atardecer en velero</Link>.</p>
                         </div>
 
                         <div className="flex flex-col gap-5 mt-2">
@@ -140,8 +144,8 @@ export default function InfoSection() {
                                     </svg>
                                 </div>
                                 <div>
-                                    <h3 className="font-bold text-gris-oscuro mb-1">Charters privados exclusivos</h3>
-                                    <p className="text-gris-claro text-sm">Piensa en un velero en exclusividad solo para ti y tus personas favoritas. Charters privados para hasta 6 personas + patrón, con todo el confort que mereces.</p>
+                                    <h3 className="font-bold text-gris-oscuro mb-1">Salida privada en el Katmandú</h3>
+                                    <p className="text-gris-claro text-sm">El velero es solo para tu grupo, con patrón incluido y salida desde el km 13 de La Manga del Mar Menor.</p>
                                 </div>
                             </div>
 
@@ -155,7 +159,7 @@ export default function InfoSection() {
                                 </div>
                                 <div>
                                     <h3 className="font-bold text-gris-oscuro mb-1">Actividades acuáticas</h3>
-                                    <p className="text-gris-claro text-sm">Además de navegar, disfruta de paddle surf, snorkel y baños en rincones paradisíacos. Naturaleza, relax y diversión en cada travesía.</p>
+                                    <p className="text-gris-claro text-sm">Además de navegar, disfruta de paddle surf, colchoneta, snorkel y baños durante el fondeo.</p>
                                 </div>
                             </div>
                         </div>
@@ -204,10 +208,13 @@ export default function InfoSection() {
                             aria-label="Siguiente"
                         >›</button>
 
-                        <img
+                        <Image
                             src={selected.src}
                             alt={selected.alt}
-                            className="w-full rounded-2xl object-cover"
+                            width={1800}
+                            height={1400}
+                            sizes="(max-width: 768px) 100vw, 672px"
+                            className="w-full h-auto rounded-2xl object-cover"
                         />
 
                         <p className="text-white/60 text-sm text-center mt-3">{selected.alt}</p>

@@ -332,7 +332,7 @@ export default function OpinionesSection() {
                                     <span className="flex items-start justify-between gap-2">
                                         <span className="flex items-center gap-3 min-w-0">
                                             {review.photo ? (
-                                                <img src={review.photo} alt="" className="w-10 h-10 rounded-full flex-shrink-0 object-cover" />
+                                                <img src={review.photo} alt="" width={40} height={40} loading="lazy" decoding="async" className="w-10 h-10 rounded-full flex-shrink-0 object-cover" />
                                             ) : (
                                                 <span className={`w-10 h-10 rounded-full flex-shrink-0 flex items-center justify-center text-white font-bold text-base ${avatarColors[index % avatarColors.length]}`}>
                                                     {review.name.charAt(0).toUpperCase()}
@@ -398,7 +398,7 @@ export default function OpinionesSection() {
                         <div className="px-6">
                             <div className="flex items-center gap-3 mb-4">
                                 {selected.photo ? (
-                                    <img src={selected.photo} alt={selected.name} className="w-12 h-12 rounded-full flex-shrink-0 object-cover" />
+                                    <img src={selected.photo} alt="" width={48} height={48} decoding="async" className="w-12 h-12 rounded-full flex-shrink-0 object-cover" />
                                 ) : (
                                     <div className={`w-12 h-12 rounded-full flex-shrink-0 flex items-center justify-center text-white font-bold text-lg ${avatarColors[(selectedIndex ?? 0) % avatarColors.length]}`}>
                                         {selected.name.charAt(0).toUpperCase()}

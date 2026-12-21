@@ -6,59 +6,60 @@ import Header from "@/components/common/header";
 import Footer from "@/components/common/footer";
 import CookieBanner from "@/components/cookies";
 import WhatsAppButton from "@/components/common/whatsapp-button";
+import {
+  BUSINESS_NAME,
+  experienceOffersJsonLd,
+  OG_IMAGE,
+  SITE_URL,
+} from "@/lib/seo";
 
-const outfit = Outfit({ subsets: ['latin'] });
+const outfit = Outfit({ subsets: ["latin"], display: "swap" });
 
-export const SITE_URL = "https://www.charterlobodemar.es";
+export { SITE_URL };
+
+const DEFAULT_TITLE =
+  "Alquiler de velero con patrón en La Manga | Lobo de Mar";
+const DEFAULT_DESCRIPTION =
+  "Charter privado en el velero Katmandú con patrón en La Manga del Mar Menor, Murcia. Excursiones y escapadas de 3 a 8 horas desde Puerto Tomás Maestre, con baño, paddle surf y snorkel, desde 300 €.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Charter Velero La Manga del Mar Menor | Alquiler con Patrón | Lobo de Mar",
-    template: "%s | Lobo de Mar - Charter La Manga",
+    default: DEFAULT_TITLE,
+    template: "%s | Lobo de Mar Charter",
   },
-  description: "Alquila un velero con patrón en La Manga del Mar Menor. Excursiones privadas para grupos de hasta 6 personas desde el Puerto Tomás Maestre. Snorkel, puesta de sol, fondeo. ¡Reserva ya!",
-  keywords: [
-    "charter velero La Manga",
-    "alquiler barco con patrón",
-    "excursión privada Mar Menor",
-    "velero snorkel La Manga",
-    "charter puesta de sol",
-    "alquiler barco grupos",
-    "fondeo La Manga del Mar Menor",
-    "barco familias Murcia",
-    "charter eventos La Manga",
-    "reserva excursión velero",
-    "actividades acuáticas Mar Menor",
-    "Cabo de Palos navegación",
-    "Isla Grosa charter",
-    "Calblanque barco",
-    "Puerto Tomás Maestre salidas",
-  ],
-  authors: [{ name: "alexlopezazorin@gmail.com" }],
-  creator: "Charter Lobo de Mar",
-  publisher: "Charter Lobo de Mar",
+  description: DEFAULT_DESCRIPTION,
+  applicationName: BUSINESS_NAME,
+  authors: [{ name: BUSINESS_NAME, url: SITE_URL }],
+  creator: BUSINESS_NAME,
+  publisher: BUSINESS_NAME,
+  category: "Charter náutico",
   openGraph: {
     type: "website",
     locale: "es_ES",
     url: SITE_URL,
-    siteName: "Charter Lobo de Mar",
-    title: "Charter Velero La Manga del Mar Menor | Alquiler con Patrón",
-    description: "Alquila un velero con patrón en La Manga del Mar Menor. Excursiones privadas para grupos de hasta 6 personas. Snorkel, puesta de sol, fondeo.",
+    siteName: BUSINESS_NAME,
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
     images: [
       {
-        url: "/home/hero-section/hero.png",
-        width: 1200,
-        height: 630,
-        alt: "Charter Lobo de Mar — Velero Katmandú navegando por La Manga del Mar Menor, Mar Menor, Murcia",
+        url: OG_IMAGE,
+        width: 1920,
+        height: 1080,
+        alt: "Velero Katmandú navegando por La Manga del Mar Menor",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Charter Velero La Manga | Alquiler con Patrón | Lobo de Mar",
-    description: "Alquila un velero con patrón en La Manga. Excursiones privadas para grupos. Snorkel, puesta de sol, fondeo.",
-    images: ["/home/hero-section/hero.png"],
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [
+      {
+        url: OG_IMAGE,
+        alt: "Velero Katmandú navegando por La Manga del Mar Menor",
+      },
+    ],
   },
   robots: {
     index: true,
@@ -68,6 +69,7 @@ export const metadata: Metadata = {
       follow: true,
       "max-image-preview": "large",
       "max-snippet": -1,
+      "max-video-preview": -1,
     },
   },
   alternates: {
@@ -75,118 +77,68 @@ export const metadata: Metadata = {
   },
 };
 
-const jsonLdBusiness = {
+const jsonLdGraph = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "@id": `${SITE_URL}/#business`,
-  "name": "Charter Lobo de Mar",
-  "alternateName": "Lobo de Mar Charter",
-  "description": "Charter privado en velero por La Manga del Mar Menor. Excursiones con patrón incluido para grupos de hasta 6 personas desde el Puerto Tomás Maestre. Disponemos de snorkel, paddle surf y bar.",
-  "url": SITE_URL,
-  "telephone": "+34637715281",
-  "email": "lobodemarcharter@gmail.com",
-  "image": `${SITE_URL}/home/hero-section/hero.png`,
-  "priceRange": "€€€",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Puerto Tomás Maestre",
-    "addressLocality": "La Manga del Mar Menor",
-    "addressRegion": "Murcia",
-    "postalCode": "30380",
-    "addressCountry": "ES",
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 37.6647,
-    "longitude": -0.7338,
-  },
-  "contactPoint": {
-    "@type": "ContactPoint",
-    "contactType": "Customer Service",
-    "telephone": "+34637715281",
-    "email": "lobodemarcharter@gmail.com",
-    "availableLanguage": ["es", "en"],
-  },
-  "sameAs": [
-    "https://www.instagram.com/charterlobodemar/",
-    "https://www.facebook.com/profile.php?id=61571894465835",
-    "https://maps.app.goo.gl/7nqsUgrXmdJUkgA27",
-  ],
-  "hasMap": "https://maps.app.goo.gl/7nqsUgrXmdJUkgA27",
-  "areaServed": [
+  "@graph": [
     {
-      "@type": "Place",
-      "name": "La Manga del Mar Menor",
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: `${SITE_URL}/`,
+      name: BUSINESS_NAME,
+      alternateName: "Charter Lobo de Mar",
+      inLanguage: "es-ES",
+      publisher: { "@id": `${SITE_URL}/#business` },
     },
     {
-      "@type": "Place",
-      "name": "Cabo de Palos",
-    },
-    {
-      "@type": "Place",
-      "name": "Mar Menor",
-    },
-    {
-      "@type": "Place",
-      "name": "Murcia",
-    },
-  ],
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "5",
-    "reviewCount": "19",
-    "bestRating": "5",
-    "worstRating": "1",
-  },
-  "openingHoursSpecification": [
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-      "opens": "08:00",
-      "closes": "22:00",
+      "@type": ["LocalBusiness", "TravelAgency"],
+      "@id": `${SITE_URL}/#business`,
+      name: BUSINESS_NAME,
+      alternateName: "Charter Lobo de Mar",
+      description:
+        "Alquiler privado del velero Katmandú con patrón en La Manga del Mar Menor, con salidas desde Puerto Tomás Maestre para navegar, bañarse y disfrutar de paddle surf y snorkel.",
+      url: `${SITE_URL}/`,
+      logo: `${SITE_URL}/logo.png`,
+      image: `${SITE_URL}${OG_IMAGE}`,
+      telephone: "+34637715281",
+      email: "lobodemarcharter@gmail.com",
+      priceRange: "300 €–530 €",
+      currenciesAccepted: "EUR",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Puerto Deportivo Tomás Maestre, km 13",
+        addressLocality: "La Manga del Mar Menor",
+        addressRegion: "Murcia",
+        postalCode: "30380",
+        addressCountry: "ES",
+      },
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: 37.6647,
+        longitude: -0.7338,
+      },
+      hasMap: "https://maps.app.goo.gl/7nqsUgrXmdJUkgA27",
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "reservations",
+        telephone: "+34637715281",
+        email: "lobodemarcharter@gmail.com",
+        availableLanguage: ["es", "en"],
+        areaServed: "ES",
+      },
+      areaServed: [
+        { "@type": "Place", name: "La Manga del Mar Menor" },
+        { "@type": "Place", name: "Mar Menor" },
+        { "@type": "Place", name: "Cabo de Palos" },
+        { "@type": "Place", name: "Murcia" },
+      ],
+      sameAs: [
+        "https://www.instagram.com/charterlobodemar/",
+        "https://www.facebook.com/profile.php?id=61571894465835",
+        "https://maps.app.goo.gl/7nqsUgrXmdJUkgA27",
+      ],
+      makesOffer: experienceOffersJsonLd(),
     },
   ],
-  "knowsAbout": [
-    "Sailing Charter",
-    "Boat Rental",
-    "Water Activities",
-    "Snorkeling",
-    "Paddle Boarding",
-    "Group Excursions",
-    "Private Charter",
-    "Coastal Tours",
-  ],
-};
-
-const jsonLdBreadcrumb = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Inicio",
-      "item": `${SITE_URL}/`
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "La Manga",
-      "item": `${SITE_URL}/la-manga`
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "Preguntas Frecuentes",
-      "item": `${SITE_URL}/preguntas-frecuentes`
-    },
-    {
-      "@type": "ListItem",
-      "position": 4,
-      "name": "Contacto",
-      "item": `${SITE_URL}/contacto`
-    }
-  ]
 };
 
 export default function RootLayout({
@@ -197,23 +149,20 @@ export default function RootLayout({
   return (
     <html lang="es">
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <Script defer src="https://cloud.umami.is/script.js" data-website-id="c596e9ae-36c2-41e5-8ead-bd3b39fd1d7d" strategy="afterInteractive" />
-      </head>
-      <body className={`${outfit.className}`}>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdBusiness) }}
+        <Script
+          defer
+          src="https://cloud.umami.is/script.js"
+          data-website-id="c596e9ae-36c2-41e5-8ead-bd3b39fd1d7d"
+          strategy="afterInteractive"
         />
+      </head>
+      <body className={outfit.className}>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdBreadcrumb) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph) }}
         />
         <Header />
-        <main className="pt-[88px] md:pt-28">
-          {children}
-        </main>
+        <main className="pt-[88px] md:pt-28">{children}</main>
         <Footer />
         <CookieBanner />
         <WhatsAppButton />

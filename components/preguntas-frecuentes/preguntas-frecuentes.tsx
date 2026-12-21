@@ -1,89 +1,121 @@
+import Image from "next/image";
+import Link from "next/link";
+
+const faqs = [
+  {
+    image: "/preguntas-frecuentes/incluido-en-el-alquiler.png",
+    imageAlt: "Qué incluye el alquiler del velero",
+    question: "¿Qué incluye el alquiler del barco?",
+    answer:
+      "El alquiler incluye la embarcación equipada con el material de seguridad obligatorio y sus seguros correspondientes, patrón con más de 10 años de experiencia y combustible hasta 2 horas de navegación. También incluye paddle surf y colchoneta, material de snorkel, solárium en proa, nevera, zonas de sombra y altavoz bluetooth.",
+  },
+  {
+    image: "/preguntas-frecuentes/inicio-ruta.png",
+    imageAlt: "Salida desde Puerto Tomás Maestre",
+    question: "¿Desde dónde zarpamos?",
+    answer:
+      "Las salidas son desde Puerto Tomás Maestre, en el km 13 de La Manga del Mar Menor. Una vez hecha la reserva se enviará la ubicación exacta del embarque.",
+  },
+  {
+    image: "/preguntas-frecuentes/comida-y-bebida.png",
+    imageAlt: "Comida y bebida a bordo del velero",
+    question: "¿Puedo llevar comida y bebida a bordo?",
+    answer: "Sí, puedes traer comida ya preparada o de picoteo y la bebida que desees.",
+  },
+  {
+    image: "/preguntas-frecuentes/bañarse.png",
+    imageAlt: "Baño durante la salida en velero",
+    question: "¿Se puede parar a bañarse?",
+    answer:
+      "Sí. Durante la salida se puede fondear para bañarse y disfrutar del paddle surf, la colchoneta y el snorkel, respetando siempre las normas de fondeo y el ecosistema marino.",
+  },
+  {
+    image: "/preguntas-frecuentes/ruta-recomendada.png",
+    imageAlt: "Ruta en velero por La Manga del Mar Menor",
+    question: "¿Hay alguna ruta recomendada?",
+    answer:
+      "La ruta se acuerda con el patrón antes de zarpar, según las condiciones del tiempo y del mar y el tipo de salida elegido.",
+  },
+  {
+    image: "/preguntas-frecuentes/seguro-para-niños.png",
+    imageAlt: "Seguridad para niños a bordo",
+    question: "¿Es seguro para niños?",
+    answer:
+      "Sí. Hay chalecos salvavidas adaptados según la edad y, por seguridad, cada niño debe ir supervisado por un adulto.",
+  },
+  {
+    image: "/preguntas-frecuentes/ruta-recomendada.png",
+    imageAlt: "Velero con patrón en La Manga",
+    question: "¿Necesito titulación para alquilar el velero?",
+    answer:
+      "No. Todas las salidas son privadas y con patrón incluido, así que no necesitas titulación ni saber navegar.",
+  },
+  {
+    image: "/preguntas-frecuentes/comida-y-bebida.png",
+    imageAlt: "Celebración privada en velero en La Manga",
+    question: "¿Puedo celebrar un cumpleaños o una despedida en el velero?",
+    answer:
+      "Sí, la salida privada puede plantearse como cumpleaños, despedida, celebración con amigos, escapada en pareja o actividad de empresa. Cuéntanos la idea al consultar disponibilidad.",
+  },
+  {
+    image: "/preguntas-frecuentes/inicio-ruta.png",
+    imageAlt: "Puerto Tomás Maestre, punto de salida del velero",
+    question: "¿Puedo reservar si vengo de Cartagena, San Javier o Murcia?",
+    answer:
+      "Sí. El embarque es siempre en Puerto Tomás Maestre, en el km 13 de La Manga del Mar Menor, también para quienes vienen de Cartagena, San Javier, Santiago de la Ribera, Los Alcázares o Murcia.",
+  },
+];
+
 export default function PreguntasFrecuentes() {
-    return (
-        <>
-        <section className="min-h-screen bg-gradient-to-b from-azul-claro-fondo to-white py-16 px-4">
-            <div className="max-w-5xl mx-auto">
+  return (
+    <section className="min-h-screen bg-gradient-to-b from-azul-claro-fondo to-white px-4 py-16">
+      <div className="mx-auto max-w-5xl">
+        <div className="mb-10 text-center">
+          <h1 className="mb-3 text-4xl font-bold text-azul-oscuro">
+            Preguntas frecuentes del charter en velero
+          </h1>
+          <p className="text-gris-claro">
+            Lo que necesitas saber antes de reservar tu salida en La Manga del
+            Mar Menor. También puedes consultar los{" "}
+            <Link href="/precios-charter" className="font-bold text-azul underline underline-offset-4">
+              precios de cada experiencia
+            </Link>{" "}
+            y la salida del{" "}
+            <Link href="/atardecer-velero-la-manga" className="font-bold text-azul underline underline-offset-4">
+              atardecer en velero
+            </Link>
+            .
+          </p>
+        </div>
 
-                <div className="text-center mb-10">
-                    <h1 className="text-4xl font-bold text-azul-oscuro mb-3">Preguntas Frecuentes</h1>
-                    <p className="text-gris-claro">Todo lo que necesitas saber antes de reservar tu experiencia.</p>
-                </div>
-
-                <div className="flex flex-col gap-4">
-
-                    <div className="bg-white rounded-2xl shadow-sm p-6 flex gap-6 items-center">
-                        <div className="w-[15%] md:w-[12%] flex-shrink-0">
-                            <img src="/preguntas-frecuentes/incluido-en-el-alquiler.png" alt="Qué incluye el alquiler" className="w-full h-auto object-contain" />
-                        </div>
-                        <div className="w-[85%]">
-                            <h2 className="text-base font-semibold text-azul-oscuro mb-2">¿QUÉ INCLUYE EL ALQUILER DEL BARCO?</h2>
-                            <p className="text-sm text-gris-claro leading-relaxed">El alquiler incluye la embarcación equipada con todo el material de seguridad obligatorio además de sus seguros correspondientes, patrón con más de 10 años de experiencia y combustible (hasta 2h de navegación). Además el velero dispone de solárium premium en proa, nevera Igloo en la cubierta para tus bebidas, zonas de sombreado y colchonetas en cockpit, tabla de Paddle Surf, plataforma de baño en popa, ducha agua dulce, gafas de esnórquel y altavoz bluetooth para conectar tu teléfono y escuchar tu música.</p>
-                        </div>
-                    </div>
-
-                    <div className="bg-white rounded-2xl shadow-sm p-6 flex gap-6 items-center">
-                        <div className="w-[15%] md:w-[12%] flex-shrink-0">
-                            <img src="/preguntas-frecuentes/inicio-ruta.png" alt="Desde dónde zarpamos" className="w-full h-auto object-contain" />
-                        </div>
-                        <div className="w-[85%]">
-                            <h2 className="text-base font-semibold text-azul-oscuro mb-2">¿DESDE DÓNDE ZARPAMOS?</h2>
-                            <p className="text-sm text-gris-claro leading-relaxed">Las salidas son desde el Puerto Tomás Maestre, una vez hecha la reserva se enviará la ubicación exacta. Disponemos de zona gratuita de aparcamiento. Es recomendable estar 45 min antes de la salida para preparar todas las cosas y recibir un pequeño briefing de seguridad y ruta a seguir.</p>
-                        </div>
-                    </div>
-
-                    <div className="bg-white rounded-2xl shadow-sm p-6 flex gap-6 items-center">
-                        <div className="w-[15%] md:w-[12%] flex-shrink-0">
-                            <img src="/preguntas-frecuentes/comida-y-bebida.png" alt="Comida y bebida a bordo" className="w-full h-auto object-contain" />
-                        </div>
-                        <div className="w-[85%]">
-                            <h2 className="text-base font-semibold text-azul-oscuro mb-2">¿PUEDO LLEVAR COMIDA Y BEBIDA A BORDO?</h2>
-                            <p className="text-sm text-gris-claro leading-relaxed">Por supuesto, puedes traer cualquier comida ya preparada o de picoteo y toda la bebida que desees.</p>
-                        </div>
-                    </div>
-
-                    <div className="bg-white rounded-2xl shadow-sm p-6 flex gap-6 items-center">
-                        <div className="w-[15%] md:w-[12%] flex-shrink-0">
-                            <img src="/preguntas-frecuentes/nube-del-tiempo.png" alt="Tiempo meteorológico" className="w-full h-auto object-contain" />
-                        </div>
-                        <div className="w-[85%]">
-                            <h2 className="text-base font-semibold text-azul-oscuro mb-2">¿QUÉ PASA SI EL TIEMPO NO ACOMPAÑA?</h2>
-                            <p className="text-sm text-gris-claro leading-relaxed">La seguridad es lo primero. Si las condiciones meteorológicas no permiten una navegación segura (viento fuerte, mala mar o tormentas), nos pondremos en contacto con usted y se buscará una nueva fecha para realizar la actividad o se ofrecerá un reembolso según las condiciones del contrato.</p>
-                        </div>
-                    </div>
-
-                    <div className="bg-white rounded-2xl shadow-sm p-6 flex gap-6 items-center">
-                        <div className="w-[15%] md:w-[12%] flex-shrink-0">
-                            <img src="/preguntas-frecuentes/bañarse.png" alt="Parar a bañarse" className="w-full h-auto object-contain" />
-                        </div>
-                        <div className="w-[85%]">
-                            <h2 className="text-base font-semibold text-azul-oscuro mb-2">¿SE PUEDE PARAR A BAÑARSE?</h2>
-                            <p className="text-sm text-gris-claro leading-relaxed">¡Por supuesto! Una de las mejores partes de alquilar un barco es poder fondear y disfrutar del mar y las vistas desde un velero teniendo toda tu privatividad en él. Respetando siempre las normas de fondeo para no dañar el ecosistema marino.</p>
-                        </div>
-                    </div>
-
-                    <div className="bg-white rounded-2xl shadow-sm p-6 flex gap-6 items-center">
-                        <div className="w-[15%] md:w-[12%] flex-shrink-0">
-                            <img src="/preguntas-frecuentes/ruta-recomendada.png" alt="Ruta recomendada" className="w-full h-auto object-contain" />
-                        </div>
-                        <div className="w-[85%]">
-                            <h2 className="text-base font-semibold text-azul-oscuro mb-2">¿HAY ALGUNA RUTA RECOMENDADA?</h2>
-                            <p className="text-sm text-gris-claro leading-relaxed">Sí, según las condiciones del tiempo y del mar, pondremos rumbo a los mejores fondeos de la zona. El patrón lo consensuará con los clientes, en el briefing antes de zarpar, sugiriendo las mejores rutas para ese día y según la idea que lleve el cliente.</p>
-                        </div>
-                    </div>
-
-                    <div className="bg-white rounded-2xl shadow-sm p-6 flex gap-6 items-center">
-                        <div className="w-[15%] md:w-[12%] flex-shrink-0">
-                            <img src="/preguntas-frecuentes/seguro-para-niños.png" alt="Seguro para niños" className="w-full h-auto object-contain" />
-                        </div>
-                        <div className="w-[85%]">
-                            <h2 className="text-base font-semibold text-azul-oscuro mb-2">¿ES SEGURO PARA NIÑ@S?</h2>
-                            <p className="text-sm text-gris-claro leading-relaxed">Sí, es seguro y super divertido. Proporcionamos chalecos salvavidas adaptados según su edad, y por motivo de seguridad siempre tendrá que ir mínimo un adulto por niñ@ para su supervisión.</p>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-        </>
-    );
+        <div className="flex flex-col gap-4">
+          {faqs.map((faq) => (
+            <article
+              key={faq.question}
+              className="flex items-center gap-6 rounded-2xl bg-white p-6 shadow-sm"
+            >
+              <div className="w-[15%] flex-shrink-0 md:w-[12%]">
+                <Image
+                  src={faq.image}
+                  alt={faq.imageAlt}
+                  width={160}
+                  height={160}
+                  loading="lazy"
+                  className="h-auto w-full object-contain"
+                />
+              </div>
+              <div className="w-[85%]">
+                <h2 className="mb-2 text-base font-semibold text-azul-oscuro">
+                  {faq.question}
+                </h2>
+                <p className="text-sm leading-relaxed text-gris-claro">
+                  {faq.answer}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }

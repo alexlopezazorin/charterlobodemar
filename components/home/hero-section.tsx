@@ -1,9 +1,11 @@
+import Image from "next/image";
+
 export default function HeroSection() {
     return (
         <section id="inicio" className="scroll-mt-[88px] md:scroll-mt-28 relative min-h-screen md:-mt-28 flex items-center justify-center overflow-hidden">
 
             {/* Imagen de fondo */}
-            <img src="/home/hero-section/hero.png" alt="Katmandú navegando por La Manga" className="absolute inset-0 w-full h-full object-cover object-center" />
+            <Image src="/home/hero-section/hero.png" alt="Velero Katmandú navegando por La Manga del Mar Menor" fill priority sizes="100vw" className="object-cover object-center" />
 
             {/* Overlay gris */}
             <div className="absolute inset-0 bg-gray-500/35" />

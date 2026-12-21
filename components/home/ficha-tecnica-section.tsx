@@ -1,9 +1,10 @@
+import Image from "next/image";
+
 const fichatecnica = [
     { src: "/home/ficha-tecnica/eslora.png", alt: "eslora", label1: "Eslora", label2: "11,99m" },
     { src: "/home/ficha-tecnica/manga.png", alt: "manga", label1: "Manga", label2: "3,49m" },
     { src: "/home/ficha-tecnica/baños.png", alt: "baños", label1: "Baños", label2: "2" },
     { src: "/home/ficha-tecnica/tipo_de_alquiler.png", alt: "tipo de alquiler", label1: "Tipo de alquiler", label2: "Con patrón" },
-    { src: "/home/ficha-tecnica/capacidad.png", alt: "capacidad", label1: "Capacidad", label2: "6 pax + patrón" },
     { src: "/home/ficha-tecnica/camarotes.png", alt: "camarotes", label1: "Camarotes", label2: "2 dobles + 2 camas en salón" },
     { src: "/home/ficha-tecnica/cocina.png", alt: "cocina", label1: "Cocina", label2: "Gas butano y horno" },
     { src: "/home/ficha-tecnica/tecnologia_a_bordo.png", alt: "tecnología a bordo", label1: "Tecnología", label2: "Plotter, equipo de viento, sonda" },
@@ -24,13 +25,13 @@ export default function FichaTecnicaSection() {
                 <div className="text-center mb-12">
                     <h2 className="text-azul-oscuro text-4xl font-bold mb-3">Ficha Técnica</h2>
                     <p className="text-gris-claro">Combina lujo, confort y seguridad.</p>
-                    <p className="text-gris-claro">Ideal para escapadas con familiares o con amigos, para pasar el día o para desconectar varios días.</p>
+                    <p className="text-gris-claro">Salidas privadas de día desde Puerto Tomás Maestre, con patrón incluido.</p>
                 </div>
 
                 <div className="grid grid-cols-3 md:grid-cols-4 gap-x-4 gap-y-6 md:gap-x-8 md:gap-y-12">
-                    {fichatecnica.map((servicio, index) => (
-                        <div key={servicio.alt} className={`servicio-card bg-white rounded-2xl p-6 flex-col items-center text-center gap-4 hover:-translate-y-0.5 transition-transform duration-300 ${index === fichatecnica.length - 1 ? 'hidden md:flex' : 'flex'}`}>
-                            <img src={servicio.src} alt={servicio.alt} className="w-24 h-24 object-contain" />
+                    {fichatecnica.map((servicio) => (
+                        <div key={servicio.alt} className={`servicio-card bg-white rounded-2xl p-6 flex-col items-center text-center gap-4 hover:-translate-y-0.5 transition-transform duration-300 ${'flex'}`}>
+                            <Image src={servicio.src} alt={servicio.alt} width={96} height={96} loading="lazy" className="w-24 h-24 object-contain" />
                             <div className="flex flex-col gap-1">
                                 <p className="text-azul-oscuro font-bold text-sm md:text-base">{servicio.label1}</p>
                                 <p className="text-gris-claro text-sm md:text-base">{servicio.label2}</p>

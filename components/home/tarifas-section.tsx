@@ -70,8 +70,8 @@ export default function TarifasSection() {
         <section ref={sectionRef} id="tarifas" className="scroll-mt-[88px] md:scroll-mt-28 py-16 px-4">
             <div className="max-w-5xl mx-auto">
                 <div className="text-center mb-12">
-                    <h2 className="text-azul-oscuro text-4xl font-bold mb-3">Tarifas</h2>
-                    <p className="text-gris-claro">El precio incluye <strong>alquiler de la embarcación + patrón + combustible (hasta 2h de navegación) + limpieza final</strong>, para grupos de hasta 6 personas e IVA incluido.</p>
+                    <h2 className="text-azul-oscuro text-4xl font-bold mb-3">Tarifas del velero con patrón</h2>
+                    <p className="text-gris-claro">El precio total incluye <strong>alquiler de la embarcación + patrón + combustible (hasta 2h de navegación) + limpieza final</strong>.</p>
                     <p className="text-gris-claro"><span className="font-bold">¿Quieres una Salida a Medida? Pregúntanos</span> sin ningún tipo de compromiso y lo planificamos juntos.</p>
                 </div>
 
@@ -81,14 +81,20 @@ export default function TarifasSection() {
                             <div className="text-center">
                                 <h3 className="text-azul-oscuro text-2xl font-bold">{tarifa.temporada}</h3>
                                 <p className="text-gris-claro text-sm mt-1">{tarifa.periodo}</p>
-                                <p className="text-gris-claro text-sm mt-1">Grupos de hasta <strong>6 personas</strong></p>
+                                <p className="text-gris-claro text-sm mt-1">Salida privada con patrón incluido</p>
                             </div>
 
                             <div className="flex flex-col divide-y divide-gray-100">
                                 {tarifa.opciones.map((opcion) => (
                                     <div key={opcion.nombre} className="py-4 flex flex-col gap-1">
                                         <div className="flex justify-between items-start gap-3">
-                                            <span className="text-azul-oscuro font-semibold">{opcion.nombre}</span>
+                                            {opcion.nombre.startsWith("Atardecer") ? (
+                                                <Link href="/atardecer-velero-la-manga" className="text-azul-oscuro font-semibold underline decoration-azul-claro underline-offset-4 hover:text-azul">
+                                                    {opcion.nombre}
+                                                </Link>
+                                            ) : (
+                                                <span className="text-azul-oscuro font-semibold">{opcion.nombre}</span>
+                                            )}
                                             <span className="text-right">
                                                 <span className="block text-acento font-bold text-lg">{opcion.precio} €</span>
                                                 <span className="block text-gris-claro text-xs">precio total</span>
@@ -143,7 +149,7 @@ export default function TarifasSection() {
                         <li><span className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-acento font-bold text-white">2</span><p className="font-bold text-azul-oscuro">Confirma tu fecha</p><p className="text-sm text-gris-claro mt-1">Te confirmaremos la reserva y los siguientes pasos.</p></li>
                         <li><span className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-acento font-bold text-white">3</span><p className="font-bold text-azul-oscuro">Recibe las indicaciones</p><p className="text-sm text-gris-claro mt-1">Te enviaremos la ubicación exacta y cómo preparar el embarque.</p></li>
                     </ol>
-                    <p className="text-center mt-6"><Link href="/precios-charter" className="font-bold text-azul hover:text-azul-oscuro underline underline-offset-4">Ver precios y detalles de cada salida →</Link></p>
+                    <p className="text-center mt-6"><Link href="/precios-charter" className="font-bold text-azul hover:text-azul-oscuro underline underline-offset-4">Ver precios del alquiler de velero en La Manga →</Link></p>
                 </div>
 
                 <p className="text-gris-claro text-sm text-center mt-8">Política de cancelación: se devuelve el 100% de la señal si se cancela antes de 5 días de la salida, el 50% si se cancela entre 4 y 2 días antes, y el 0% si se cancela el día de antes o el mismo día de la salida.</p>

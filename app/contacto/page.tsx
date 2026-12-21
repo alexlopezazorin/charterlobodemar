@@ -1,42 +1,29 @@
-import type { Metadata } from "next";
 import Contacto from "@/components/contacto/contacto";
-import { SITE_URL } from "../layout";
+import { breadcrumbJsonLd, pageMetadata, SITE_URL } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Reserva tu Excursión en Velero La Manga del Mar Menor | Lobo de Mar",
-  description: "Reserva tu charter en barco por La Manga del Mar Menor. Contacta directamente por WhatsApp o formulario. Grupos privados hasta 6 personas con patrón profesional incluido.",
-  keywords: [
-    "reservar velero La Manga",
-    "contacto charter La Manga",
-    "alquiler barco reserva",
-    "whatsapp charter velero",
-    "reserva excursión barco Mar Menor",
-    "contactar charter privado",
-    "disponibilidad velero La Manga",
-    "formulario reserva barco",
-  ],
-  alternates: {
-    canonical: `${SITE_URL}/contacto`,
-  },
-  openGraph: {
-    title: "Reserva tu Excursión en Velero La Manga | Charter Lobo de Mar",
-    description: "Reserva tu charter privado. Contacta por WhatsApp o formulario. Respuesta rápida.",
-    url: `${SITE_URL}/contacto`,
-    images: [
-      {
-        url: "/home/hero-section/hero.png",
-        width: 1200,
-        height: 630,
-        alt: "Charter Lobo de Mar — Reserva tu velero en La Manga del Mar Menor",
-      },
-    ],
-  },
+export const metadata = pageMetadata({
+  title: "Reserva tu excursión en velero en La Manga | Contacto",
+  description:
+    "Consulta disponibilidad para tu excursión, escapada o travesía privada en velero con patrón en La Manga del Mar Menor. Contacta por WhatsApp, teléfono, email o formulario.",
+  path: "/contacto",
+});
+
+const jsonLdContactPage = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "@id": `${SITE_URL}/contacto#webpage`,
+  name: "Contacto y reservas de Lobo de Mar Charter",
+  url: `${SITE_URL}/contacto`,
+  isPartOf: { "@id": `${SITE_URL}/#website` },
+  about: { "@id": `${SITE_URL}/#business` },
 };
 
-export default async function ContactoPage() {
+export default function ContactoPage() {
   return (
-    <div>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdContactPage) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd([{ name: "Inicio", path: "/" }, { name: "Contacto y reservas", path: "/contacto" }])) }} />
       <Contacto />
-    </div>
+    </>
   );
 }

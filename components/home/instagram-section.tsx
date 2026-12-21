@@ -1,27 +1,28 @@
 "use client";
+import Image from "next/image";
 import { useRef, useState, useEffect } from "react";
 
 const images = [
-    { src: "/home/instagram/1.png", alt: "Foto de Instagram 1" },
-    { src: "/home/instagram/2.png", alt: "Foto de Instagram 2" },
-    { src: "/home/instagram/3.png", alt: "Foto de Instagram 3" },
-    { src: "/home/instagram/4.png", alt: "Foto de Instagram 4" },
-    { src: "/home/instagram/5.png", alt: "Foto de Instagram 5" },
-    { src: "/home/instagram/6.png", alt: "Foto de Instagram 6" },
-    { src: "/home/instagram/7.png", alt: "Foto de Instagram 7" },
-    { src: "/home/instagram/8.png", alt: "Foto de Instagram 8" },
-    { src: "/home/instagram/9.png", alt: "Foto de Instagram 9" },
-    { src: "/home/instagram/10.png", alt: "Foto de Instagram 10" },
-    { src: "/home/instagram/11.png", alt: "Foto de Instagram 11" },
-    { src: "/home/instagram/12.svg", alt: "Grupo de clientes en velero con Lobo de Mar Charter, foto publicada en Instagram en 2026" },
-    { src: "/home/instagram/13.svg", alt: "Grupo de clientes en velero con Lobo de Mar Charter, foto publicada en Instagram en 2026" },
-    { src: "/home/instagram/14.svg", alt: "Grupo de clientes en velero con Lobo de Mar Charter, foto publicada en Instagram en 2026" },
-    { src: "/home/instagram/15.svg", alt: "Grupo de clientes en velero con Lobo de Mar Charter, foto publicada en Instagram en 2026" },
-    { src: "/home/instagram/16.svg", alt: "Grupo de clientes en velero con Lobo de Mar Charter, foto publicada en Instagram en 2026" },
-    { src: "/home/instagram/17.svg", alt: "Grupo de clientes en velero con Lobo de Mar Charter, foto publicada en Instagram en 2026" },
-    { src: "/home/instagram/18.svg", alt: "Grupo de clientes en velero con Lobo de Mar Charter, foto publicada en Instagram en 2026" },
-    { src: "/home/instagram/19.svg", alt: "Grupo de clientes en velero con Lobo de Mar Charter, foto publicada en Instagram en 2026" },
-    { src: "/home/instagram/20.svg", alt: "Grupo de clientes en velero con Lobo de Mar Charter, foto publicada en Instagram en 2026" },
+    { src: "/home/instagram/1.png", alt: "Salida en velero con Lobo de Mar Charter en La Manga, foto 1 de Instagram" },
+    { src: "/home/instagram/2.png", alt: "Salida en velero con Lobo de Mar Charter en La Manga, foto 2 de Instagram" },
+    { src: "/home/instagram/3.png", alt: "Salida en velero con Lobo de Mar Charter en La Manga, foto 3 de Instagram" },
+    { src: "/home/instagram/4.png", alt: "Salida en velero con Lobo de Mar Charter en La Manga, foto 4 de Instagram" },
+    { src: "/home/instagram/5.png", alt: "Salida en velero con Lobo de Mar Charter en La Manga, foto 5 de Instagram" },
+    { src: "/home/instagram/6.png", alt: "Salida en velero con Lobo de Mar Charter en La Manga, foto 6 de Instagram" },
+    { src: "/home/instagram/7.png", alt: "Salida en velero con Lobo de Mar Charter en La Manga, foto 7 de Instagram" },
+    { src: "/home/instagram/8.png", alt: "Salida en velero con Lobo de Mar Charter en La Manga, foto 8 de Instagram" },
+    { src: "/home/instagram/9.png", alt: "Salida en velero con Lobo de Mar Charter en La Manga, foto 9 de Instagram" },
+    { src: "/home/instagram/10.png", alt: "Salida en velero con Lobo de Mar Charter en La Manga, foto 10 de Instagram" },
+    { src: "/home/instagram/11.png", alt: "Salida en velero con Lobo de Mar Charter en La Manga, foto 11 de Instagram" },
+    { src: "/home/instagram/12.svg", alt: "Grupo disfrutando en velero con Lobo de Mar Charter en La Manga" },
+    { src: "/home/instagram/13.svg", alt: "Grupo disfrutando en velero con Lobo de Mar Charter en La Manga" },
+    { src: "/home/instagram/14.svg", alt: "Grupo disfrutando en velero con Lobo de Mar Charter en La Manga" },
+    { src: "/home/instagram/15.svg", alt: "Grupo disfrutando en velero con Lobo de Mar Charter en La Manga" },
+    { src: "/home/instagram/16.svg", alt: "Grupo disfrutando en velero con Lobo de Mar Charter en La Manga" },
+    { src: "/home/instagram/17.svg", alt: "Grupo disfrutando en velero con Lobo de Mar Charter en La Manga" },
+    { src: "/home/instagram/18.svg", alt: "Grupo disfrutando en velero con Lobo de Mar Charter en La Manga" },
+    { src: "/home/instagram/19.svg", alt: "Grupo disfrutando en velero con Lobo de Mar Charter en La Manga" },
+    { src: "/home/instagram/20.svg", alt: "Grupo disfrutando en velero con Lobo de Mar Charter en La Manga" },
 ];
 
 const ROTATIONS = [-2.5, 1.8, -1.2, 2.2, -1.8, 1.2, -2.0, 1.5, -2.3, 1.6, -1.0, 2.0, -1.5, 1.3, -2.1, 1.7, -1.1, 2.3, -1.7, 1.4];
@@ -128,13 +129,29 @@ export default function InstagramSection() {
                                 >
                                     <span className="block bg-white p-3 pb-8 shadow-[0_8px_30px_rgba(0,0,0,0.18)] rounded-sm w-44 md:w-52">
                                         <span className="block overflow-hidden w-full aspect-[3/4] bg-white">
-                                            <img
-                                                src={image.src}
-                                                alt={image.alt}
-                                                className="w-full h-full object-contain"
-                                                loading="lazy"
-                                                draggable={false}
-                                            />
+                                            {image.src.endsWith(".png") ? (
+                                                <Image
+                                                    src={image.src}
+                                                    alt={image.alt}
+                                                    width={208}
+                                                    height={208}
+                                                    sizes="208px"
+                                                    loading="lazy"
+                                                    draggable={false}
+                                                    className="w-full h-full object-contain"
+                                                />
+                                            ) : (
+                                                <img
+                                                    src={image.src}
+                                                    alt={image.alt}
+                                                    width={208}
+                                                    height={208}
+                                                    className="w-full h-full object-contain"
+                                                    loading="lazy"
+                                                    decoding="async"
+                                                    draggable={false}
+                                                />
+                                            )}
                                         </span>
                                     </span>
                                 </button>
@@ -176,11 +193,25 @@ export default function InstagramSection() {
                         </button>
 
                         {/* Image */}
-                        <img
-                            src={images[selectedIndex].src}
-                            alt={images[selectedIndex].alt}
-                            className="w-full max-h-[80vh] object-contain rounded-2xl shadow-2xl"
-                        />
+                        {images[selectedIndex].src.endsWith(".png") ? (
+                            <Image
+                                src={images[selectedIndex].src}
+                                alt={images[selectedIndex].alt}
+                                width={1024}
+                                height={1024}
+                                sizes="(max-width: 768px) 100vw, 672px"
+                                className="w-full h-auto max-h-[80vh] object-contain rounded-2xl shadow-2xl"
+                            />
+                        ) : (
+                            <img
+                                src={images[selectedIndex].src}
+                                alt={images[selectedIndex].alt}
+                                width={1024}
+                                height={1024}
+                                decoding="async"
+                                className="w-full h-auto max-h-[80vh] object-contain rounded-2xl shadow-2xl"
+                            />
+                        )}
 
                         {/* Next */}
                         <button

@@ -48,7 +48,7 @@ export default function Contacto() {
 
                 {/* Encabezado */}
                 <div className="text-center mb-10">
-                    <h1 className="text-4xl font-bold text-azul-oscuro mb-3">Reserva tu Experiencia</h1>
+                    <h1 className="text-4xl font-bold text-azul-oscuro mb-3">Reserva tu salida en velero</h1>
                     <p className="text-gris-claro text-base leading-relaxed">
                         Rellena el formulario o contacta por WhatsApp al{" "}
                         <a
@@ -114,7 +114,7 @@ export default function Contacto() {
                             </div>
                             <div className="flex flex-col gap-1.5">
                                 <label htmlFor="personas" className="text-sm font-semibold text-gray-700">Número de personas*</label>
-                                <input id="personas" name="personas" type="number" min={1} max={6} inputMode="numeric" placeholder="Máximo 6" required className="border border-gray-200 rounded-xl px-4 py-3 text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#4381d1] focus:border-transparent transition bg-gray-50" />
+                                <input id="personas" name="personas" type="number" min={1} inputMode="numeric" placeholder="¿Cuántos sois?" required className="border border-gray-200 rounded-xl px-4 py-3 text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#4381d1] focus:border-transparent transition bg-gray-50" />
                             </div>
                         </div>
 

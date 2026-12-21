@@ -1,19 +1,13 @@
-import type { Metadata } from "next";
 import AvisoLegal from "@/components/legal/aviso-legal";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Aviso Legal",
-  description: "Aviso legal de Charter Lobo de Mar. Información sobre el titular del sitio web y condiciones de uso.",
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+export const metadata = pageMetadata({
+  title: "Aviso legal | Lobo de Mar Charter",
+  description: "Información legal y condiciones de uso de la web de Lobo de Mar Charter.",
+  path: "/legal/aviso-legal",
+  noIndex: true,
+});
 
-export default async function AvisoLegalPage() {
-  return (
-    <div>
-      <AvisoLegal />
-    </div>
-  );
+export default function Page() {
+  return <AvisoLegal />;
 }
