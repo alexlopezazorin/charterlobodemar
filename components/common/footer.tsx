@@ -27,12 +27,17 @@ export default function Footer() {
 
                     <div className="hidden md:block h-10"></div>
 
-                    <h2 className="text-[22px] text-center md:text-left">HAZ TU RESERVA</h2>
-                    <a href="/contacto" className="w-fit hover:-translate-y-0.5 transition-transform">Reserva Tu Experiencia</a>
+                    <h2 className="text-[22px] text-center md:text-left">SALIDAS EN VELERO</h2>
+                    <a href="/charter-velero-con-patron" className="w-fit hover:-translate-y-0.5 transition-transform">Alquiler de velero con patrón en La Manga</a>
+                    <a href="/atardecer-velero-la-manga" className="w-fit hover:-translate-y-0.5 transition-transform">Atardecer en velero en La Manga</a>
+                    <a href="/contacto" className="w-fit hover:-translate-y-0.5 transition-transform">Reserva tu salida en velero</a>
                     <a href="/preguntas-frecuentes" className="w-fit hover:-translate-y-0.5 transition-transform">Preguntas Frecuentes</a>
-                    <a href="/precios-charter" className="w-fit hover:-translate-y-0.5 transition-transform">Precios detallados</a>
-                    <a href="/snorkel-velero-lamanga" className="w-fit hover:-translate-y-0.5 transition-transform">Snorkel en velero</a>
-                    <a href="/la-manga" className="w-fit hover:-translate-y-0.5 transition-transform">Destinos en La Manga</a>
+                    <a href="/precios-charter" className="w-fit hover:-translate-y-0.5 transition-transform">Precios del charter en La Manga</a>
+                    <a href="/snorkel-velero-lamanga" className="w-fit hover:-translate-y-0.5 transition-transform">Snorkel en velero en La Manga</a>
+                    <a href="/la-manga" className="w-fit hover:-translate-y-0.5 transition-transform">Qué ver en La Manga desde el mar</a>
+                    <a href="/fondear-lamanga" className="w-fit hover:-translate-y-0.5 transition-transform">Guía de fondeo en La Manga</a>
+                    <a href="/escapada-velero-cerca-cartagena-san-javier-murcia" className="w-fit hover:-translate-y-0.5 transition-transform">Escapada en velero cerca de Cartagena, San Javier y Murcia</a>
+                    <a href="/en/private-sailboat-charter-la-manga" hrefLang="en" className="w-fit hover:-translate-y-0.5 transition-transform">Private sailboat charter in La Manga (English)</a>
 
                     <div className="hidden md:block h-10"></div>
                 </div>
@@ -41,12 +46,14 @@ export default function Footer() {
                     <h2 className="hidden md:block text-[22px] md:text-left">UBICACIÓN</h2>
                     <iframe
                         src="https://www.google.com/maps?q=Puerto+Tom%C3%A1s+Maestre+La+Manga+Murcia&output=embed"
+                        title="Mapa de Puerto Tomás Maestre, La Manga del Mar Menor"
                         className="w-full h-52 rounded"
                         loading="lazy"
                         allowFullScreen
                         referrerPolicy="no-referrer-when-downgrade"
                     />
-                    <p className="text-white text-sm text-center">© {new Date().getFullYear()} Lobo de Mar</p>
+                    <p className="text-white text-sm text-center">Puerto Tomás Maestre, km 13 · 30380 La Manga del Mar Menor</p>
+                    <p className="text-white text-sm text-center">© {new Date().getFullYear()} Lobo de Mar Charter</p>
                 </div>
 
             </div>

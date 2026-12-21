@@ -50,8 +50,7 @@ export async function POST(req: Request) {
     !fechaValida ||
     !TIPOS_SALIDA.has(tipoSalida) ||
     !Number.isInteger(personas) ||
-    personas < 1 ||
-    personas > 6
+    personas < 1
   ) {
     return NextResponse.json({ ok: false, error: "Revisa los campos del formulario" }, { status: 400 });
   }

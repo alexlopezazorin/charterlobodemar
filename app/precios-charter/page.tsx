@@ -1,150 +1,68 @@
-import type { Metadata } from "next";
 import PreciosPageComponent from "@/components/precios-charter/precios-page";
-import { SITE_URL } from "../layout";
+import {
+  breadcrumbJsonLd,
+  experienceOffersJsonLd,
+  pageMetadata,
+  SITE_URL,
+} from "@/lib/seo";
 
-const jsonLdPricing = {
+export const metadata = pageMetadata({
+  title: "Precios de alquiler de velero en La Manga | Desde 300 €",
+  description:
+    "Precios de alquiler de barco y velero con patrón en La Manga del Mar Menor: excursiones privadas de 3, 4, 6 y 8 horas, temporada baja y alta, inclusiones y cancelación.",
+  path: "/precios-charter",
+});
+
+const jsonLdService = {
   "@context": "https://schema.org",
-  "@type": "PriceSpecification",
-  "priceCurrency": "EUR",
-  "offers": [
-    {
-      "@type": "Offer",
-      "name": "Atardecer Lobo de Mar Premium - 3 horas",
-      "description": "Navegación, baño, puesta de sol y regreso disfrutando del skyline iluminado de La Manga. Horario: 19:00-22:00.",
-      "price": "340",
-      "url": `${SITE_URL}/precios-charter`,
-      "availability": "https://schema.org/PreOrder",
-    },
-    {
-      "@type": "Offer",
-      "name": "Escapada Katmandú - 4 horas",
-      "description": "Escapada privada de 10:00 a 14:00 con baño, paddle surf y snorkel.",
-      "price": "300",
-      "url": `${SITE_URL}/precios-charter`,
-      "availability": "https://schema.org/PreOrder",
-    },
-    {
-      "@type": "Offer",
-      "name": "Travesía Lobo de Mar - 6 horas",
-      "description": "Un destino principal y un fondeo largo para baño y snorkel. Horario a convenir.",
-      "price": "390",
-      "url": `${SITE_URL}/precios-charter`,
-      "availability": "https://schema.org/PreOrder",
-    },
-    {
-      "@type": "Offer",
-      "name": "Gran Travesía Lobo de Mar - 8 horas",
-      "description": "La ruta más completa, con más tiempo de navegación y fondeos. Horario a convenir.",
-      "price": "480",
-      "url": `${SITE_URL}/precios-charter`,
-      "availability": "https://schema.org/PreOrder",
-    },
-  ],
+  "@type": "Service",
+  "@id": `${SITE_URL}/precios-charter#service`,
+  name: "Experiencias privadas en velero en La Manga",
+  description:
+    "Precios por temporada de las salidas privadas en el velero Katmandú con patrón desde Puerto Tomás Maestre.",
+  url: `${SITE_URL}/precios-charter`,
+  provider: { "@id": `${SITE_URL}/#business` },
+  areaServed: { "@type": "Place", name: "La Manga del Mar Menor, Murcia" },
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Tarifas Lobo de Mar Charter",
+    itemListElement: experienceOffersJsonLd(),
+  },
 };
+
+const faqs = [
+  {
+    question: "¿Qué incluye el precio de la salida?",
+    answer:
+      "El precio incluye el alquiler de la embarcación, patrón profesional, seguro de pasajeros, paddle surf y colchoneta, material de snorkel y de seguridad, combustible hasta 2 horas de navegación y limpieza final.",
+  },
+  {
+    question: "¿Cuál es la política de cancelación?",
+    answer:
+      "Se devuelve el 100 % de la señal si se cancela antes de 5 días de la salida, el 50 % si se cancela entre 4 y 2 días antes, y el 0 % si se cancela el día de antes o el mismo día de la salida.",
+  },
+  {
+    question: "¿Puedo llevar comida y bebida?",
+    answer: "Sí, puedes llevar tu propia comida y bebida a bordo.",
+  },
+];
 
 const jsonLdFaq = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "¿Cuál es el precio mínimo para alquilar un velero en La Manga?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "El precio mínimo es 300€ en temporada baja para la Escapada Katmandú de 4 horas. Este incluye el velero completamente equipado, patrón profesional, combustible, material de snorkel y todos los equipos de seguridad.",
-      },
-    },
-    {
-      "@type": "Question",
-      "name": "¿Los precios incluyen el patrón?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Sí, todos nuestros precios incluyen al patrón con experiencia profesional. Él gestiona la navegación, seguridad, y la experiencia general. No hay costo adicional por su servicio.",
-      },
-    },
-    {
-      "@type": "Question",
-      "name": "¿Cuántas personas máximo van en el velero?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "El velero Katmandú tiene capacidad para máximo 6 pasajeros más el patrón. Los precios mostrados son por el velero completo, no por persona.",
-      },
-    },
-    {
-      "@type": "Question",
-      "name": "¿Hay descuentos para grupos grandes?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Sí. Para grupos de 4-6 personas, el costo por persona es muy económico. Contacta para cotizar paquetes especiales o múltiples charters para eventos corporativos.",
-      },
-    },
-    {
-      "@type": "Question",
-      "name": "¿Qué está incluido en el precio?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Velero equipado, patrón profesional, combustible, material de seguridad, paddle surf, gafas de snorkel, aletas, ducha de agua dulce, nevera Igloo, solárium, colchonetas, altavoz bluetooth. Solo no incluye bebidas y comida (puedes llevar la tuya).",
-      },
-    },
-    {
-      "@type": "Question",
-      "name": "¿Aceptan reservas con antelación?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Sí. Recomendamos reservar con mínimo 1 semana de antelación, aunque podemos aceptar reservas de último momento según disponibilidad. Contacta por WhatsApp +34 637 715 281.",
-      },
-    },
-    {
-      "@type": "Question",
-      "name": "¿Hay costo adicional por combustible o seguro?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. El precio incluye combustible (hasta 2 horas de navegación, suficiente para la mayoría de excursiones). El seguro es obligatorio y está incluido en el precio.",
-      },
-    },
-  ],
-};
-
-export const metadata: Metadata = {
-  title: "Precios Charter Velero La Manga | Desde 300€ | Alquiler con Patrón",
-  description: "Precios de charter en velero La Manga: desde 300€ (Escapada Katmandú, 4 horas) a 480€ (Gran Travesía, 8 horas) en temporada baja. Incluye patrón, combustible, snorkel, seguro. Grupos hasta 6 personas.",
-  keywords: [
-    "precio charter La Manga",
-    "alquiler velero precio",
-    "costo velero Mar Menor",
-    "precio snorkel velero",
-    "charter barato La Manga",
-    "precio excursión barco",
-  ],
-  alternates: {
-    canonical: `${SITE_URL}/precios-charter`,
-  },
-  openGraph: {
-    title: "Precios Charter Velero La Manga | Desde 300€",
-    description: "Alquila un velero con patrón desde 300€. Experiencias de 3 a 8 horas, grupos hasta 6 personas. Precio transparente, sin sorpresas.",
-    url: `${SITE_URL}/precios-charter`,
-    images: [
-      {
-        url: "/home/hero-section/hero.png",
-        width: 1200,
-        height: 630,
-        alt: "Precios Charter Lobo de Mar",
-      },
-    ],
-  },
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: { "@type": "Answer", text: faq.answer },
+  })),
 };
 
 export default function PreciosPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdPricing) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdFaq) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdService) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdFaq) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd([{ name: "Inicio", path: "/" }, { name: "Precios del charter en La Manga", path: "/precios-charter" }])) }} />
       <PreciosPageComponent />
     </>
   );

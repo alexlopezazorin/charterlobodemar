@@ -28,7 +28,7 @@ export default function WhatsAppButton() {
             rel="noopener noreferrer" aria-label="Consultar disponibilidad por WhatsApp"
             className={`fixed bottom-6 right-6 z-40 shadow-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-azul-claro w-14 h-14 rounded-full flex items-center justify-center bg-verde-whatsapp hover:scale-110 transition-all duration-500 ${visible ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"}`}
         >
-            <img src="/whatsapp-logo.svg" alt="" aria-hidden="true" className="w-8 h-8 brightness-0 invert" />
+            <img src="/whatsapp-logo.svg" alt="" aria-hidden="true" width={32} height={32} className="w-8 h-8 brightness-0 invert" />
         </a>
     );
 }
