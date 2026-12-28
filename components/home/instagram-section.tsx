@@ -27,7 +27,8 @@ const images = [
 
 const ROTATIONS = [-2.5, 1.8, -1.2, 2.2, -1.8, 1.2, -2.0, 1.5, -2.3, 1.6, -1.0, 2.0, -1.5, 1.3, -2.1, 1.7, -1.1, 2.3, -1.7, 1.4];
 
-export default function InstagramSection() {
+export default function InstagramSection({ lang = "es" }: { lang?: "es" | "en" }) {
+    const en = lang === "en";
     const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
     const modalSwipeX = useRef(0);
@@ -86,7 +87,7 @@ export default function InstagramSection() {
                     <h2 className="text-azul-oscuro text-4xl font-bold">Instagram</h2>
                 </div>
                 <p className="text-gris-claro">
-                    Síguenos en{" "}
+                    {en ? "Follow us on" : "Síguenos en"}{" "}
                     <a
                         href="https://www.instagram.com/charterlobodemar/"
                         target="_blank"
@@ -95,7 +96,7 @@ export default function InstagramSection() {
                     >
                         @charterlobodemar
                     </a>{" "}
-                    para descubrir nuestras travesías, novedades y sorteos.
+                    {en ? "to discover our voyages, news and giveaways." : "para descubrir nuestras travesías, novedades y sorteos."}
                 </p>
             </div>
 
@@ -122,7 +123,7 @@ export default function InstagramSection() {
                                 <button
                                     key={`${index}-${i}`}
                                     type="button"
-                                    aria-label={`Ampliar foto ${index + 1} de Instagram`}
+                                    aria-label={en ? `Enlarge Instagram photo ${index + 1}` : `Ampliar foto ${index + 1} de Instagram`}
                                     className="flex-shrink-0 cursor-pointer group transition-transform duration-300 hover:-translate-y-2 focus:outline-none focus-visible:ring-4 focus-visible:ring-acento/50 rounded-sm"
                                     style={{ transform: `rotate(${ROTATIONS[index % ROTATIONS.length]}deg)` }}
                                     onClick={() => setSelectedIndex(index)}
@@ -178,7 +179,7 @@ export default function InstagramSection() {
                         <button
                             onClick={() => setSelectedIndex(null)}
                             className="absolute -top-10 right-0 text-white/70 hover:text-white w-9 h-9 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors text-xl"
-                            aria-label="Cerrar"
+                            aria-label={en ? "Close" : "Cerrar"}
                         >
                             ✕
                         </button>
@@ -187,7 +188,7 @@ export default function InstagramSection() {
                         <button
                             onClick={() => setSelectedIndex(prev => prev !== null ? (prev - 1 + images.length) % images.length : null)}
                             className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-12 text-white/70 hover:text-white w-10 h-10 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors text-3xl leading-none"
-                            aria-label="Anterior"
+                            aria-label={en ? "Previous" : "Anterior"}
                         >
                             ‹
                         </button>
@@ -217,7 +218,7 @@ export default function InstagramSection() {
                         <button
                             onClick={() => setSelectedIndex(prev => prev !== null ? (prev + 1) % images.length : null)}
                             className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-12 text-white/70 hover:text-white w-10 h-10 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors text-3xl leading-none"
-                            aria-label="Siguiente"
+                            aria-label={en ? "Next" : "Siguiente"}
                         >
                             ›
                         </button>
@@ -229,7 +230,7 @@ export default function InstagramSection() {
                                     key={i}
                                     onClick={() => setSelectedIndex(i)}
                                     className={`rounded-full transition-all duration-200 ${i === selectedIndex ? "w-4 h-2 bg-white" : "w-2 h-2 bg-white/40 hover:bg-white/70"}`}
-                                    aria-label={`Ir a foto ${i + 1}`}
+                                    aria-label={en ? `Go to photo ${i + 1}` : `Ir a foto ${i + 1}`}
                                 />
                             ))}
                         </div>
@@ -244,7 +245,7 @@ export default function InstagramSection() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 bg-azul text-white font-semibold px-6 py-3 rounded-full hover:bg-azul-oscuro transition-colors duration-300"
                 >
-                    Síguenos en Instagram
+                    {en ? "Follow us on Instagram" : "Síguenos en Instagram"}
                     <span>→</span>
                 </a>
             </div>

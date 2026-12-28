@@ -12,6 +12,7 @@ type PageMetadataOptions = {
   imageAlt?: string;
   noIndex?: boolean;
   languages?: Record<string, string>;
+  locale?: string;
 };
 
 /**
@@ -27,6 +28,7 @@ export function pageMetadata({
   imageAlt = "Velero Katmandú navegando por La Manga del Mar Menor",
   noIndex = false,
   languages,
+  locale = "es_ES",
 }: PageMetadataOptions): Metadata {
   const url = path === "/" ? SITE_URL : `${SITE_URL}${path}`;
 
@@ -49,7 +51,7 @@ export function pageMetadata({
         },
     openGraph: {
       type: "website",
-      locale: "es_ES",
+      locale,
       url,
       siteName: BUSINESS_NAME,
       title,
@@ -126,6 +128,66 @@ export function experienceOffersJsonLd() {
     "@type": "Offer",
     name: `${experience.name} (${experience.duration})`,
     description: `${experience.description} Horario: ${experience.schedule}. Precio total de la salida privada: ${experience.lowSeasonPrice} € en temporada baja y ${experience.highSeasonPrice} € en temporada alta.`,
+    url: experience.url,
+    priceCurrency: "EUR",
+    priceSpecification: {
+      "@type": "PriceSpecification",
+      priceCurrency: "EUR",
+      minPrice: experience.lowSeasonPrice,
+      maxPrice: experience.highSeasonPrice,
+    },
+    seller: { "@id": `${SITE_URL}/#business` },
+  }));
+}
+
+export const EXPERIENCES_EN = [
+  {
+    name: "Atardecer Lobo de Mar Premium",
+    duration: "3 hours",
+    schedule: "7:00–10:00 pm",
+    lowSeasonPrice: 340,
+    highSeasonPrice: 390,
+    description:
+      "Sailing, a swim, sunset and the return journey enjoying the illuminated skyline of La Manga.",
+    url: `${SITE_URL}/en/sunset-sailing-la-manga`,
+  },
+  {
+    name: "Escapada Katmandú",
+    duration: "4 hours",
+    schedule: "10:00 am–2:00 pm",
+    lowSeasonPrice: 300,
+    highSeasonPrice: 350,
+    description:
+      "A private morning trip to sail, swim and enjoy paddle boarding and snorkelling.",
+    url: `${SITE_URL}/en/charter-prices-la-manga`,
+  },
+  {
+    name: "Travesía Lobo de Mar",
+    duration: "6 hours",
+    schedule: "Time to agree",
+    lowSeasonPrice: 390,
+    highSeasonPrice: 440,
+    description:
+      "One main destination and a long anchorage, to sail and swim without rushing.",
+    url: `${SITE_URL}/en/charter-prices-la-manga`,
+  },
+  {
+    name: "Gran Travesía Lobo de Mar",
+    duration: "8 hours",
+    schedule: "Time to agree",
+    lowSeasonPrice: 480,
+    highSeasonPrice: 530,
+    description:
+      "The most complete route, with more sailing time and more anchorages.",
+    url: `${SITE_URL}/en/charter-prices-la-manga`,
+  },
+] as const;
+
+export function experienceOffersJsonLdEn() {
+  return EXPERIENCES_EN.map((experience) => ({
+    "@type": "Offer",
+    name: `${experience.name} (${experience.duration})`,
+    description: `${experience.description} Time: ${experience.schedule}. Total price of the private trip: €${experience.lowSeasonPrice} in low season and €${experience.highSeasonPrice} in high season.`,
     url: experience.url,
     priceCurrency: "EUR",
     priceSpecification: {

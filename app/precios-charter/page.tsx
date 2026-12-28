@@ -11,6 +11,11 @@ export const metadata = pageMetadata({
   description:
     "Precios de alquiler de barco y velero con patrón en La Manga del Mar Menor: excursiones privadas de 3, 4, 6 y 8 horas, temporada baja y alta, inclusiones y cancelación.",
   path: "/precios-charter",
+  languages: {
+    es: `${SITE_URL}/precios-charter`,
+    en: `${SITE_URL}/en/charter-prices-la-manga`,
+    "x-default": `${SITE_URL}/precios-charter`,
+  },
 });
 
 const jsonLdService = {

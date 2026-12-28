@@ -6,6 +6,11 @@ export const metadata = pageMetadata({
   description:
     "Consulta disponibilidad para tu excursión, escapada o travesía privada en velero con patrón en La Manga del Mar Menor. Contacta por WhatsApp, teléfono, email o formulario.",
   path: "/contacto",
+  languages: {
+    es: `${SITE_URL}/contacto`,
+    en: `${SITE_URL}/en/contact`,
+    "x-default": `${SITE_URL}/contacto`,
+  },
 });
 
 const jsonLdContactPage = {

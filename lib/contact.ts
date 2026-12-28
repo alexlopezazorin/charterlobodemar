@@ -16,3 +16,17 @@ export function whatsappSalidaUrl(salida: string, temporada?: string) {
     `Hola, quiero consultar disponibilidad para ${salida}${detalleTemporada}. Fecha: ___. Somos ___ personas.`,
   );
 }
+
+export const WHATSAPP_GENERAL_MESSAGE_EN =
+  "Hello, I'd like to check availability for a sailing trip. Date: ___. Type of trip: ___. There are ___ of us.";
+
+export function whatsappUrlEn(message: string = WHATSAPP_GENERAL_MESSAGE_EN) {
+  return whatsappUrl(message);
+}
+
+export function whatsappSalidaUrlEn(trip: string, season?: "low" | "high") {
+  const seasonDetail = season ? ` (${season} season)` : "";
+  return whatsappUrl(
+    `Hello, I'd like to check availability for ${trip}${seasonDetail}. Date: ___. There are ___ of us.`,
+  );
+}

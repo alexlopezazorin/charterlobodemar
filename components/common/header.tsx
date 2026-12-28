@@ -6,14 +6,83 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import FacebookIcon from '@/public/facebook-logo.svg'
 import InstagramIcon from '@/public/instagram-logo.svg'
+import { englishPathFor, isEnglishPath, spanishPathFor } from '@/lib/i18n'
+
+const NAV_ES = [
+    { href: '/#inicio', label: 'Inicio' },
+    { href: '/#info', label: 'Info' },
+    { href: '/#tarifas', label: 'Tarifas' },
+    { href: '/charter-velero-con-patron', label: 'Velero con patrón' },
+    { href: '/atardecer-velero-la-manga', label: 'Atardecer' },
+    { href: '/precios-charter', label: 'Precios' },
+    { href: '/la-manga', label: 'La Manga' },
+    { href: '/snorkel-velero-lamanga', label: 'Snorkel' },
+    { href: '/preguntas-frecuentes', label: 'Preguntas frecuentes' },
+    { href: '/contacto', label: 'Contacto' },
+]
+
+const NAV_ES_MOBILE = [
+    { href: '/#inicio', label: 'Inicio' },
+    { href: '/#info', label: 'Info' },
+    { href: '/#tarifas', label: 'Tarifas' },
+    { href: '/charter-velero-con-patron', label: 'Velero con patrón' },
+    { href: '/atardecer-velero-la-manga', label: 'Atardecer en velero' },
+    { href: '/la-manga', label: 'La Manga' },
+    { href: '/precios-charter', label: 'Precios detallados' },
+    { href: '/snorkel-velero-lamanga', label: 'Snorkel' },
+    { href: '/preguntas-frecuentes', label: 'Preguntas frecuentes' },
+    { href: '/contacto', label: 'Contacto' },
+]
+
+const NAV_EN = [
+    { href: '/en#inicio', label: 'Home' },
+    { href: '/en#info', label: 'Info' },
+    { href: '/en#tarifas', label: 'Rates' },
+    { href: '/en/sailboat-charter-skipper-la-manga', label: 'Sailboat with skipper' },
+    { href: '/en/sunset-sailing-la-manga', label: 'Sunset sailing' },
+    { href: '/en/charter-prices-la-manga', label: 'Prices' },
+    { href: '/en/faq', label: 'FAQ' },
+    { href: '/en/contact', label: 'Contact' },
+]
+
+const NAV_EN_MOBILE = NAV_EN
+
+function LanguageSelector({ pathname, className = '' }: { pathname: string | null; className?: string }) {
+    const en = isEnglishPath(pathname)
+    return (
+        <div className={`flex items-center gap-1 text-xs font-bold ${className}`} aria-label={en ? 'Language' : 'Idioma'}>
+            <Link
+                href={spanishPathFor(pathname)}
+                hrefLang="es"
+                aria-current={!en ? 'true' : undefined}
+                className={`px-2 py-1 rounded-full transition-colors ${!en ? 'bg-white text-azul-oscuro' : 'text-white/80 hover:text-white'}`}
+            >
+                ES
+            </Link>
+            <span className="text-white/50" aria-hidden="true">|</span>
+            <Link
+                href={englishPathFor(pathname)}
+                hrefLang="en"
+                aria-current={en ? 'true' : undefined}
+                className={`px-2 py-1 rounded-full transition-colors ${en ? 'bg-white text-azul-oscuro' : 'text-white/80 hover:text-white'}`}
+            >
+                EN
+            </Link>
+        </div>
+    )
+}
 
 export default function Header() {
     const [menuOpen, setMenuOpen] = useState(false)
     const pathname = usePathname()
-    const isHome = pathname === '/'
+    const en = isEnglishPath(pathname)
+    const isHome = pathname === '/' || pathname === '/en'
     const [pastHero, setPastHero] = useState(false)
     const [ready, setReady] = useState(false)
     const visible = !isHome || pastHero
+    const nav = en ? NAV_EN : NAV_ES
+    const navMobile = en ? NAV_EN_MOBILE : NAV_ES_MOBILE
+    const homeHref = en ? '/en' : '/'
 
     useEffect(() => {
         if (!isHome) return
@@ -40,31 +109,25 @@ export default function Header() {
             {/* Desktop */}
             <div className="hidden md:flex items-center justify-between px-8 py-4">
 
-                <Link href="/" aria-label="Lobo de Mar Charter, inicio"><Image src="/logo.png" alt="Lobo de Mar Charter" width={80} height={80} priority className="h-20 w-auto" /></Link>
+                <Link href={homeHref} aria-label={en ? 'Lobo de Mar Charter, home' : 'Lobo de Mar Charter, inicio'}><Image src="/logo.png" alt="Lobo de Mar Charter" width={80} height={80} priority className="h-20 w-auto" /></Link>
 
                 <nav className="flex items-center gap-3 xl:gap-6 text-xs xl:text-sm font-medium text-white">
-                    <Link href="/#inicio" className="hover:text-gris-oscuro transition-colors">Inicio</Link>
-                    <Link href="/#info" className="hover:text-gris-oscuro transition-colors">Info</Link>
-                    <Link href="/#tarifas" className="hover:text-gris-oscuro transition-colors">Tarifas</Link>
-                    <Link href="/charter-velero-con-patron" className="hover:text-gris-oscuro transition-colors">Velero con patrón</Link>
-                    <Link href="/atardecer-velero-la-manga" className="hover:text-gris-oscuro transition-colors">Atardecer</Link>
-                    <Link href="/precios-charter" className="hover:text-gris-oscuro transition-colors">Precios</Link>
-                    <Link href="/la-manga" className="hover:text-gris-oscuro transition-colors">La Manga</Link>
-                    <Link href="/snorkel-velero-lamanga" className="hover:text-gris-oscuro transition-colors">Snorkel</Link>
-                    <Link href="/preguntas-frecuentes" className="hover:text-gris-oscuro transition-colors">Preguntas frecuentes</Link>
-                    <Link href="/contacto" className="hover:text-gris-oscuro transition-colors">Contacto</Link>
+                    {nav.map((item) => (
+                        <Link key={item.href} href={item.href} className="hover:text-gris-oscuro transition-colors">{item.label}</Link>
+                    ))}
                 </nav>
 
                 <div className="flex items-center gap-4 text-azul-oscuro">
-                    <a href="https://www.facebook.com/profile.php?id=61571894465835" target="_blank" rel="noopener noreferrer" aria-label="Facebook de Lobo de Mar Charter"><FacebookIcon className="h-6 w-6 hover:text-gris-oscuro transition-colors" /></a>
-                    <a href="https://www.instagram.com/charterlobodemar/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Lobo de Mar Charter"><InstagramIcon className="h-7 w-7 hover:text-gris-oscuro transition-colors" /></a>
+                    <LanguageSelector pathname={pathname} />
+                    <a href="https://www.facebook.com/profile.php?id=61571894465835" target="_blank" rel="noopener noreferrer" aria-label={en ? 'Lobo de Mar Charter on Facebook' : 'Facebook de Lobo de Mar Charter'}><FacebookIcon className="h-6 w-6 hover:text-gris-oscuro transition-colors" /></a>
+                    <a href="https://www.instagram.com/charterlobodemar/" target="_blank" rel="noopener noreferrer" aria-label={en ? 'Lobo de Mar Charter on Instagram' : 'Instagram de Lobo de Mar Charter'}><InstagramIcon className="h-7 w-7 hover:text-gris-oscuro transition-colors" /></a>
                 </div>
 
             </div>
 
             {/* Barra móvil */}
             <div className="md:hidden flex items-center justify-between px-4 py-3">
-                <button onClick={() => setMenuOpen(!menuOpen)} className="p-2 text-white text-2xl font-light w-10">
+                <button onClick={() => setMenuOpen(!menuOpen)} className="p-2 text-white text-2xl font-light w-10" aria-label={en ? 'Menu' : 'Menú'}>
                     {menuOpen ? '✕' : (
                         <>
                             <div className="w-6 h-0.5 bg-white mb-1.5"></div>
@@ -73,26 +136,19 @@ export default function Header() {
                         </>
                     )}
                 </button>
-                <Link href="/" aria-label="Lobo de Mar Charter, inicio"><Image src="/logo.png" alt="Lobo de Mar Charter" width={64} height={64} priority className="h-16 w-auto" /></Link>
-                <div className="w-10"></div>
+                <Link href={homeHref} aria-label={en ? 'Lobo de Mar Charter, home' : 'Lobo de Mar Charter, inicio'}><Image src="/logo.png" alt="Lobo de Mar Charter" width={64} height={64} priority className="h-16 w-auto" /></Link>
+                <LanguageSelector pathname={pathname} />
             </div>
 
             {/* Menú desplegable móvil */}
             {menuOpen && (
                 <div className="md:hidden flex flex-col px-6 pb-4 text-white font-medium">
-                    <Link href="/#inicio" onClick={() => setMenuOpen(false)} className="py-3 border-b border-white/20">Inicio</Link>
-                    <Link href="/#info" onClick={() => setMenuOpen(false)} className="py-3 border-b border-white/20">Info</Link>
-                    <Link href="/#tarifas" onClick={() => setMenuOpen(false)} className="py-3 border-b border-white/20">Tarifas</Link>
-                    <Link href="/charter-velero-con-patron" onClick={() => setMenuOpen(false)} className="py-3 border-b border-white/20">Velero con patrón</Link>
-                    <Link href="/atardecer-velero-la-manga" onClick={() => setMenuOpen(false)} className="py-3 border-b border-white/20">Atardecer en velero</Link>
-                    <Link href="/la-manga" onClick={() => setMenuOpen(false)} className="py-3 border-b border-white/20">La Manga</Link>
-                    <Link href="/precios-charter" onClick={() => setMenuOpen(false)} className="py-3 border-b border-white/20">Precios detallados</Link>
-                    <Link href="/snorkel-velero-lamanga" onClick={() => setMenuOpen(false)} className="py-3 border-b border-white/20">Snorkel</Link>
-                    <Link href="/preguntas-frecuentes" onClick={() => setMenuOpen(false)} className="py-3 border-b border-white/20">Preguntas frecuentes</Link>
-                    <Link href="/contacto" onClick={() => setMenuOpen(false)} className="py-3 border-b border-white/20">Contacto</Link>
+                    {navMobile.map((item) => (
+                        <Link key={item.href} href={item.href} onClick={() => setMenuOpen(false)} className="py-3 border-b border-white/20">{item.label}</Link>
+                    ))}
                     <div className="flex gap-4 pt-4 text-azul-oscuro">
-                        <a href="https://www.facebook.com/profile.php?id=61571894465835" target="_blank" rel="noopener noreferrer" aria-label="Facebook de Lobo de Mar Charter"><FacebookIcon className="h-6 w-6" /></a>
-                        <a href="https://www.instagram.com/charterlobodemar/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Lobo de Mar Charter"><InstagramIcon className="h-7 w-7" /></a>
+                        <a href="https://www.facebook.com/profile.php?id=61571894465835" target="_blank" rel="noopener noreferrer" aria-label={en ? 'Lobo de Mar Charter on Facebook' : 'Facebook de Lobo de Mar Charter'}><FacebookIcon className="h-6 w-6" /></a>
+                        <a href="https://www.instagram.com/charterlobodemar/" target="_blank" rel="noopener noreferrer" aria-label={en ? 'Lobo de Mar Charter on Instagram' : 'Instagram de Lobo de Mar Charter'}><InstagramIcon className="h-7 w-7" /></a>
                     </div>
                 </div>
             )}

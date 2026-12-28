@@ -4,19 +4,34 @@ import { useRef, useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 
-const images = [
+const imagesEs = [
     { src: "/home/info/patron.png",   alt: "Baño desde el velero Katmandú en La Manga del Mar Menor" },
     { src: "/home/info/barco.png",    alt: "Puesta de sol desde el velero Katmandú en La Manga" },
     { src: "/home/info/clientes.png", alt: "Grupo disfrutando a bordo del velero Katmandú" },
 ];
 
-const stats = [
+const imagesEn = [
+    { src: "/home/info/patron.png",   alt: "Swimming from the Katmandú sailboat in La Manga del Mar Menor" },
+    { src: "/home/info/barco.png",    alt: "Sunset from the Katmandú sailboat in La Manga" },
+    { src: "/home/info/clientes.png", alt: "A group enjoying themselves aboard the Katmandú sailboat" },
+];
+
+const statsEs = [
     { value: "+10",   label: "Años de experiencia del patrón" },
     { value: "+100", label: "Clientes satisfechos" },
     { value: "100%", label: "Reseñas de 5 estrellas" },
 ];
 
-export default function InfoSection() {
+const statsEn = [
+    { value: "+10",   label: "Years of skipper experience" },
+    { value: "+100", label: "Happy clients" },
+    { value: "100%", label: "5-star reviews" },
+];
+
+export default function InfoSection({ lang = "es" }: { lang?: "es" | "en" }) {
+    const en = lang === "en";
+    const images = en ? imagesEn : imagesEs;
+    const stats = en ? statsEn : statsEs;
     const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
     const [mobileIndex, setMobileIndex] = useState(0);
     const swipeStartX = useRef(0);
@@ -109,7 +124,7 @@ export default function InfoSection() {
                                     key={i}
                                     onClick={() => setMobileIndex(i)}
                                     className={`rounded-full transition-all duration-200 ${i === mobileIndex ? 'w-4 h-2 bg-azul-oscuro' : 'w-2 h-2 bg-azul-oscuro/30'}`}
-                                    aria-label={`Foto ${i + 1}`}
+                                    aria-label={`${en ? 'Photo' : 'Foto'} ${i + 1}`}
                                 />
                             ))}
                         </div>
@@ -128,10 +143,21 @@ export default function InfoSection() {
                     <div className="order-1 md:order-none flex flex-col gap-6 md:max-w-lg">
                         <div className="pl-14">
                             <p className="text-acento font-semibold text-sm uppercase tracking-wider mb-2">Charter Lobo de Mar</p>
-                            <h2 className="text-azul-oscuro text-xl md:text-4xl font-bold leading-tight mb-4">Velero privado con patrón<br />en La Manga</h2>
-                            <p className="text-gris-claro font-semibold mb-3">Salidas privadas desde Puerto Tomás Maestre.</p>
-                            <p className="text-gris-claro">A bordo del Katmandú puedes navegar, bañarte y disfrutar de paddle surf y snorkel sin compartir el velero con otros clientes.</p>
-                            <p className="text-gris-claro mt-3">El patrón, con más de 10 años de experiencia, se encarga de la navegación. Consulta el <Link href="/charter-velero-con-patron" className="font-bold text-azul underline underline-offset-4">charter con patrón</Link>, los <Link href="/precios-charter" className="font-bold text-azul underline underline-offset-4">precios de cada salida</Link> o la experiencia del <Link href="/atardecer-velero-la-manga" className="font-bold text-azul underline underline-offset-4">atardecer en velero</Link>.</p>
+                            {en ? (
+                                <>
+                                    <h2 className="text-azul-oscuro text-xl md:text-4xl font-bold leading-tight mb-4">Private sailboat with skipper<br />in La Manga</h2>
+                                    <p className="text-gris-claro font-semibold mb-3">Private trips from Puerto Tomás Maestre.</p>
+                                    <p className="text-gris-claro">Aboard Katmandú you can sail, swim and enjoy paddle boarding and snorkelling without sharing the boat with other clients.</p>
+                                    <p className="text-gris-claro mt-3">Your skipper, with over 10 years of experience, takes care of the sailing, and looks after you in English. See the <Link href="/en/sailboat-charter-skipper-la-manga" className="font-bold text-azul underline underline-offset-4">skippered charter</Link>, the <Link href="/en/charter-prices-la-manga" className="font-bold text-azul underline underline-offset-4">price of each trip</Link> or the <Link href="/en/sunset-sailing-la-manga" className="font-bold text-azul underline underline-offset-4">sunset sailing</Link> experience.</p>
+                                </>
+                            ) : (
+                                <>
+                                    <h2 className="text-azul-oscuro text-xl md:text-4xl font-bold leading-tight mb-4">Velero privado con patrón<br />en La Manga</h2>
+                                    <p className="text-gris-claro font-semibold mb-3">Salidas privadas desde Puerto Tomás Maestre.</p>
+                                    <p className="text-gris-claro">A bordo del Katmandú puedes navegar, bañarte y disfrutar de paddle surf y snorkel sin compartir el velero con otros clientes.</p>
+                                    <p className="text-gris-claro mt-3">El patrón, con más de 10 años de experiencia, se encarga de la navegación. Consulta el <Link href="/charter-velero-con-patron" className="font-bold text-azul underline underline-offset-4">charter con patrón</Link>, los <Link href="/precios-charter" className="font-bold text-azul underline underline-offset-4">precios de cada salida</Link> o la experiencia del <Link href="/atardecer-velero-la-manga" className="font-bold text-azul underline underline-offset-4">atardecer en velero</Link>.</p>
+                                </>
+                            )}
                         </div>
 
                         <div className="flex flex-col gap-5 mt-2">
@@ -144,8 +170,8 @@ export default function InfoSection() {
                                     </svg>
                                 </div>
                                 <div>
-                                    <h3 className="font-bold text-gris-oscuro mb-1">Salida privada en el Katmandú</h3>
-                                    <p className="text-gris-claro text-sm">El velero es solo para tu grupo, con patrón incluido y salida desde el km 13 de La Manga del Mar Menor.</p>
+                                    <h3 className="font-bold text-gris-oscuro mb-1">{en ? "A private trip aboard Katmandú" : "Salida privada en el Katmandú"}</h3>
+                                    <p className="text-gris-claro text-sm">{en ? "The sailboat is just for your group, skipper included, departing from km 13 of La Manga del Mar Menor." : "El velero es solo para tu grupo, con patrón incluido y salida desde el km 13 de La Manga del Mar Menor."}</p>
                                 </div>
                             </div>
 
@@ -158,8 +184,8 @@ export default function InfoSection() {
                                     </svg>
                                 </div>
                                 <div>
-                                    <h3 className="font-bold text-gris-oscuro mb-1">Actividades acuáticas</h3>
-                                    <p className="text-gris-claro text-sm">Además de navegar, disfruta de paddle surf, colchoneta, snorkel y baños durante el fondeo.</p>
+                                    <h3 className="font-bold text-gris-oscuro mb-1">{en ? "Water activities" : "Actividades acuáticas"}</h3>
+                                    <p className="text-gris-claro text-sm">{en ? "As well as sailing, enjoy paddle boarding, the floating mat, snorkelling and swimming while at anchor." : "Además de navegar, disfruta de paddle surf, colchoneta, snorkel y baños durante el fondeo."}</p>
                                 </div>
                             </div>
                         </div>
@@ -193,19 +219,19 @@ export default function InfoSection() {
                         <button
                             onClick={() => setSelectedIndex(null)}
                             className="absolute -top-10 right-0 text-white/70 hover:text-white w-8 h-8 flex items-center justify-center text-lg transition-colors"
-                            aria-label="Cerrar"
+                            aria-label={en ? "Close" : "Cerrar"}
                         >✕</button>
 
                         <button
                             onClick={() => setSelectedIndex(p => p !== null ? (p - 1 + images.length) % images.length : null)}
                             className="absolute left-2 top-1/2 -translate-y-1/2 z-10 text-white/70 hover:text-white w-10 h-10 flex items-center justify-center rounded-full bg-black/30 hover:bg-black/50 transition-colors text-3xl leading-none"
-                            aria-label="Anterior"
+                            aria-label={en ? "Previous" : "Anterior"}
                         >‹</button>
 
                         <button
                             onClick={() => setSelectedIndex(p => p !== null ? (p + 1) % images.length : null)}
                             className="absolute right-2 top-1/2 -translate-y-1/2 z-10 text-white/70 hover:text-white w-10 h-10 flex items-center justify-center rounded-full bg-black/30 hover:bg-black/50 transition-colors text-3xl leading-none"
-                            aria-label="Siguiente"
+                            aria-label={en ? "Next" : "Siguiente"}
                         >›</button>
 
                         <Image
@@ -225,7 +251,7 @@ export default function InfoSection() {
                                     key={i}
                                     onClick={() => setSelectedIndex(i)}
                                     className={`rounded-full transition-all duration-200 ${i === selectedIndex ? 'w-4 h-2 bg-white' : 'w-2 h-2 bg-white/40 hover:bg-white/60'}`}
-                                    aria-label={`Foto ${i + 1}`}
+                                    aria-label={`${en ? 'Photo' : 'Foto'} ${i + 1}`}
                                 />
                             ))}
                         </div>
