@@ -14,6 +14,11 @@ export const metadata = pageMetadata({
   path: "/atardecer-velero-la-manga",
   image: "/home/info/barco.png",
   imageAlt: "Puesta de sol desde el velero Katmandú en La Manga del Mar Menor",
+  languages: {
+    es: `${SITE_URL}/atardecer-velero-la-manga`,
+    en: `${SITE_URL}/en/sunset-sailing-la-manga`,
+    "x-default": `${SITE_URL}/atardecer-velero-la-manga`,
+  },
 });
 
 const faqs = [

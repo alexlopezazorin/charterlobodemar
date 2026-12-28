@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState, useEffect } from 'react';
-import { whatsappUrl } from '@/lib/contact';
+import { whatsappUrl, whatsappUrlEn } from '@/lib/contact';
 
 type Review = {
     name: string;
@@ -224,26 +224,28 @@ function GoogleLogo({ size = 18 }: { size?: number }) {
 }
 
 
-function Stars({ rating = 5, className = "text-sm" }: { rating?: number; className?: string }) {
+function Stars({ rating = 5, className = "text-sm", lang = "es" }: { rating?: number; className?: string; lang?: "es" | "en" }) {
     const full = Math.floor(rating);
     const half = rating % 1 !== 0;
     return (
-        <span className={`text-acento tracking-wider flex-shrink-0 ${className}`} aria-label={`${rating.toString().replace('.', ',')} de 5 estrellas`}>
+        <span className={`text-acento tracking-wider flex-shrink-0 ${className}`} aria-label={lang === "en" ? `${rating} out of 5 stars` : `${rating.toString().replace('.', ',')} de 5 estrellas`}>
             {'★'.repeat(full)}{half ? '⯨' : ''}{'☆'.repeat(5 - full - (half ? 1 : 0))}
         </span>
     );
 }
 
-function SourceLabel({ source = 'Google' }: { source?: Review['source'] }) {
+function SourceLabel({ source = 'Google', lang = "es" }: { source?: Review['source']; lang?: "es" | "en" }) {
+    const sourceText = lang === "en" && source === 'Google y Click&Boat' ? 'Google and Click&Boat' : source;
     return (
         <div className="flex items-center gap-1.5 pt-2 border-t border-gray-100">
             {source !== 'Click&Boat' ? <GoogleLogo size={14} /> : <span aria-hidden="true" className="text-azul text-sm">⛵</span>}
-            <span className="text-xs text-gris-claro">Reseña de {source}</span>
+            <span className="text-xs text-gris-claro">{lang === "en" ? `Review on ${sourceText}` : `Reseña de ${sourceText}`}</span>
         </div>
     );
 }
 
-export default function OpinionesSection() {
+export default function OpinionesSection({ lang = "es" }: { lang?: "es" | "en" }) {
+    const en = lang === "en";
     const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
     const modalSwipeX = useRef(0);
 
@@ -286,14 +288,14 @@ export default function OpinionesSection() {
         <section id="opiniones" className="scroll-mt-[88px] md:scroll-mt-28 py-16 overflow-hidden">
             <div className="max-w-3xl mx-auto text-center px-4 mb-10">
                 <h2 className="text-azul-oscuro text-4xl font-bold mb-2">
-                    Lo que dicen nuestros clientes
+                    {en ? "What our clients say" : "Lo que dicen nuestros clientes"}
                 </h2>
-                <p className="text-gris-claro text-lg mb-4">+100 clientes contentos con Katmandú!</p>
+                <p className="text-gris-claro text-lg mb-4">{en ? "+100 happy clients aboard Katmandú!" : "+100 clientes contentos con Katmandú!"}</p>
                 <div className="flex items-center justify-center gap-x-3 gap-y-2 flex-wrap">
                     <span className="inline-flex items-center gap-2">
-                        <Stars className="text-lg" />
-                        <span className="font-bold text-gris-oscuro">5,0</span>
-                        <span className="text-gris-claro">· 19 reseñas en</span>
+                        <Stars className="text-lg" lang={lang} />
+                        <span className="font-bold text-gris-oscuro">{en ? "5.0" : "5,0"}</span>
+                        <span className="text-gris-claro">{en ? "· 19 reviews on" : "· 19 reseñas en"}</span>
                         <a
                             href="https://maps.app.goo.gl/7nqsUgrXmdJUkgA27"
                             target="_blank"
@@ -305,12 +307,12 @@ export default function OpinionesSection() {
                         </a>
                     </span>
                     <span className="hidden sm:inline text-gris-claro" aria-hidden="true">|</span>
-                    <span className="text-gris-claro"><span aria-hidden="true">⛵</span> 15 reseñas en <span className="font-semibold text-gris-oscuro">Click&amp;Boat</span></span>
+                    <span className="text-gris-claro"><span aria-hidden="true">⛵</span> {en ? "15 reviews on" : "15 reseñas en"} <span className="font-semibold text-gris-oscuro">Click&amp;Boat</span></span>
                 </div>
             </div>
 
             {/* Carrusel de reseñas en dos filas */}
-            <div className="relative space-y-5" aria-label="Reseñas de clientes">
+            <div className="relative space-y-5" aria-label={en ? "Client reviews" : "Reseñas de clientes"}>
                 <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-10 sm:w-20 z-10 bg-gradient-to-r from-white to-transparent" />
                 <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-10 sm:w-20 z-10 bg-gradient-to-l from-white to-transparent" />
                 {rows.map((row, rowIndex) => (
@@ -343,10 +345,10 @@ export default function OpinionesSection() {
                                                 <span className="block text-xs text-gris-claro mt-0.5">{review.date}</span>
                                             </span>
                                         </span>
-                                        <Stars rating={review.rating} />
+                                        <Stars rating={review.rating} lang={lang} />
                                     </span>
                                     <span className="text-gris-claro text-sm leading-relaxed line-clamp-5">{review.text}</span>
-                                    <SourceLabel source={review.source} />
+                                    <SourceLabel source={review.source} lang={lang} />
                                 </button>
                             ))}
                         </div>
@@ -371,7 +373,7 @@ export default function OpinionesSection() {
                         <button
                             onClick={() => setSelectedIndex(null)}
                             className="absolute top-4 right-4 text-gris-claro hover:text-gris-oscuro w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors text-lg"
-                            aria-label="Cerrar"
+                            aria-label={en ? "Close" : "Cerrar"}
                         >
                             ✕
                         </button>
@@ -380,7 +382,7 @@ export default function OpinionesSection() {
                         <button
                             onClick={() => setSelectedIndex(prev => prev !== null ? (prev - 1 + reviews.length) % reviews.length : null)}
                             className="absolute left-2 top-1/2 -translate-y-1/2 text-gris-claro hover:text-gris-oscuro w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors text-3xl leading-none"
-                            aria-label="Anterior"
+                            aria-label={en ? "Previous" : "Anterior"}
                         >
                             ‹
                         </button>
@@ -389,7 +391,7 @@ export default function OpinionesSection() {
                         <button
                             onClick={() => setSelectedIndex(prev => prev !== null ? (prev + 1) % reviews.length : null)}
                             className="absolute right-2 top-1/2 -translate-y-1/2 text-gris-claro hover:text-gris-oscuro w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors text-3xl leading-none"
-                            aria-label="Siguiente"
+                            aria-label={en ? "Next" : "Siguiente"}
                         >
                             ›
                         </button>
@@ -408,10 +410,10 @@ export default function OpinionesSection() {
                                     <p className="font-semibold text-gris-oscuro leading-tight">{selected.name}</p>
                                     <p className="text-sm text-gris-claro mt-0.5">{selected.date}</p>
                                 </div>
-                                <span className="ml-auto"><Stars rating={selected.rating} className="text-base" /></span>
+                                <span className="ml-auto"><Stars rating={selected.rating} className="text-base" lang={lang} /></span>
                             </div>
                             <p className="text-gris-claro leading-relaxed text-sm mb-4">{selected.text}</p>
-                            <SourceLabel source={selected.source} />
+                            <SourceLabel source={selected.source} lang={lang} />
                         </div>
 
                         <p className="text-center text-xs text-gris-claro mt-5">{(selectedIndex ?? 0) + 1} / {reviews.length}</p>
@@ -421,12 +423,12 @@ export default function OpinionesSection() {
 
             <div className="flex flex-col sm:flex-row justify-center gap-4 mt-10">
                 <a
-                    href={whatsappUrl()}
+                    href={en ? whatsappUrlEn() : whatsappUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex justify-center items-center gap-2 bg-acento text-white font-bold px-6 py-3 rounded-full hover:bg-acento/90 transition-colors duration-300"
                 >
-                    Reserva tu fecha
+                    {en ? "Book your date" : "Reserva tu fecha"}
                     <span aria-hidden="true">→</span>
                 </a>
                 <a
@@ -435,7 +437,7 @@ export default function OpinionesSection() {
                     rel="noopener noreferrer"
                     className="inline-flex justify-center items-center gap-2 border-2 border-azul text-azul font-semibold px-6 py-3 rounded-full hover:bg-azul hover:text-white transition-colors duration-300"
                 >
-                    Déjanos tu reseña en Google
+                    {en ? "Leave us your review on Google" : "Déjanos tu reseña en Google"}
                 </a>
             </div>
         </section>

@@ -1,11 +1,16 @@
 import PreguntasFrecuentes from "@/components/preguntas-frecuentes/preguntas-frecuentes";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, pageMetadata, SITE_URL } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Preguntas frecuentes del charter en velero en La Manga",
   description:
     "Qué incluye el alquiler de velero con patrón, titulación, salida desde Puerto Tomás Maestre, celebraciones, baño, rutas y seguridad para niños.",
   path: "/preguntas-frecuentes",
+  languages: {
+    es: `${SITE_URL}/preguntas-frecuentes`,
+    en: `${SITE_URL}/en/faq`,
+    "x-default": `${SITE_URL}/preguntas-frecuentes`,
+  },
 });
 
 const faqs = [
