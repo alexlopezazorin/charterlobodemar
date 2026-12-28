@@ -7,6 +7,7 @@ import { usePathname } from 'next/navigation'
 import FacebookIcon from '@/public/facebook-logo.svg'
 import InstagramIcon from '@/public/instagram-logo.svg'
 import { englishPathFor, isEnglishPath, spanishPathFor } from '@/lib/i18n'
+import { FlagES, FlagGB } from '@/components/common/flags'
 
 const NAV_ES = [
     { href: '/#inicio', label: 'Inicio' },
@@ -50,23 +51,26 @@ const NAV_EN_MOBILE = NAV_EN
 function LanguageSelector({ pathname, className = '' }: { pathname: string | null; className?: string }) {
     const en = isEnglishPath(pathname)
     return (
-        <div className={`flex items-center gap-1 text-xs font-bold ${className}`} aria-label={en ? 'Language' : 'Idioma'}>
+        <div className={`flex items-center gap-2 ${className}`} aria-label={en ? 'Language' : 'Idioma'}>
             <Link
                 href={spanishPathFor(pathname)}
                 hrefLang="es"
+                title="Español"
+                aria-label="Versión en español"
                 aria-current={!en ? 'true' : undefined}
-                className={`px-2 py-1 rounded-full transition-colors ${!en ? 'bg-white text-azul-oscuro' : 'text-white/80 hover:text-white'}`}
+                className={`rounded-[3px] transition-all ${!en ? 'ring-2 ring-white scale-105' : 'opacity-70 hover:opacity-100'}`}
             >
-                ES
+                <FlagES />
             </Link>
-            <span className="text-white/50" aria-hidden="true">|</span>
             <Link
                 href={englishPathFor(pathname)}
                 hrefLang="en"
+                title="English"
+                aria-label="English version"
                 aria-current={en ? 'true' : undefined}
-                className={`px-2 py-1 rounded-full transition-colors ${en ? 'bg-white text-azul-oscuro' : 'text-white/80 hover:text-white'}`}
+                className={`rounded-[3px] transition-all ${en ? 'ring-2 ring-white scale-105' : 'opacity-70 hover:opacity-100'}`}
             >
-                EN
+                <FlagGB />
             </Link>
         </div>
     )
