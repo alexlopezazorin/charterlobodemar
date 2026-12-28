@@ -12,11 +12,13 @@ export default function CookieBanner() {
 
     function aceptar() {
         localStorage.setItem("cookie-consent", "accepted");
+        window.dispatchEvent(new Event("cookie-consent-changed"));
         setVisible(false);
     }
 
     function rechazar() {
         localStorage.setItem("cookie-consent", "rejected");
+        window.dispatchEvent(new Event("cookie-consent-changed"));
         setVisible(false);
     }
 

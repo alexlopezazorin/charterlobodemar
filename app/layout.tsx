@@ -5,6 +5,7 @@ import "./globals.css";
 import Header from "@/components/common/header";
 import Footer from "@/components/common/footer";
 import CookieBanner from "@/components/cookies";
+import GoogleAnalytics from "@/components/analytics";
 import WhatsAppButton from "@/components/common/whatsapp-button";
 import {
   BUSINESS_NAME,
@@ -168,6 +169,7 @@ export default function RootLayout({
         <main className="pt-[88px] md:pt-28">{children}</main>
         <Footer />
         <CookieBanner />
+        <GoogleAnalytics />
         <WhatsAppButton />
       </body>
     </html>
