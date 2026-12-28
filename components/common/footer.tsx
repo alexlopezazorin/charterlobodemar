@@ -8,6 +8,7 @@ import MailIcon from '@/public/mail-icon.svg'
 import WhatsappIcon from '@/public/whatsapp-logo.svg'
 import { PHONE_DISPLAY, PHONE_TEL, whatsappUrl, whatsappUrlEn } from "@/lib/contact";
 import { englishPathFor, isEnglishPath, spanishPathFor } from "@/lib/i18n";
+import { FlagES, FlagGB } from "@/components/common/flags";
 
 export default function Footer() {
     const pathname = usePathname()
@@ -51,8 +52,8 @@ export default function Footer() {
                     <a href="https://www.facebook.com/profile.php?id=61571894465835" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 w-fit hover:-translate-y-0.5 transition-transform"><FacebookIcon className="h-6 w-6 shrink-0"/><p>Charter Lobo de Mar</p></a>
                     <a href="https://www.instagram.com/charterlobodemar/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 w-fit hover:-translate-y-0.5 transition-transform"><InstagramIcon className="h-7 w-7 shrink-0"/><p>charterlobodemar</p></a>
                     <div className="flex items-center gap-2 pt-3" aria-label={en ? 'Language' : 'Idioma'}>
-                        <Link href={spanishPathFor(pathname)} hrefLang="es" className={`px-2.5 py-1 rounded-full text-xs font-bold transition-colors ${!en ? 'bg-white text-azul-oscuro' : 'text-white/75 hover:text-white border border-white/40'}`}>ES · Español</Link>
-                        <Link href={englishPathFor(pathname)} hrefLang="en" className={`px-2.5 py-1 rounded-full text-xs font-bold transition-colors ${en ? 'bg-white text-azul-oscuro' : 'text-white/75 hover:text-white border border-white/40'}`}>EN · English</Link>
+                        <Link href={spanishPathFor(pathname)} hrefLang="es" title="Español" aria-label="Versión en español" className={`flex items-center gap-2 text-xs font-bold transition-all ${!en ? '' : 'opacity-70 hover:opacity-100'}`}><FlagES className="w-6 h-4" /> Español</Link>
+                        <Link href={englishPathFor(pathname)} hrefLang="en" title="English" aria-label="English version" className={`flex items-center gap-2 text-xs font-bold transition-all ${en ? '' : 'opacity-70 hover:opacity-100'}`}><FlagGB className="w-6 h-4" /> English</Link>
                     </div>
                 </div>
 
