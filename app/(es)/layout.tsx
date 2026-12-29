@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import { Outfit } from "next/font/google";
 import Script from "next/script";
-import "./globals.css";
+import "../globals.css";
 import Header from "@/components/common/header";
 import Footer from "@/components/common/footer";
 import CookieBanner from "@/components/cookies";
 import GoogleAnalytics from "@/components/analytics";
 import WhatsAppButton from "@/components/common/whatsapp-button";
-import LangSetter from "@/components/common/lang-setter";
 import {
   BUSINESS_NAME,
   experienceOffersJsonLd,
@@ -166,7 +165,6 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph) }}
         />
-        <LangSetter />
         <Header />
         <main className="pt-[88px] md:pt-28">{children}</main>
         <Footer />
